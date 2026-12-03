@@ -1,8 +1,8 @@
 # Adapter contract
 
 A mechanical gate for the Python adapter contract agreed in PIP-4104. It exists
-because the 50 dcc-mcp repositories that ship a Python package have been
-converging by hand for months: the same Install SOP report field has been
+because a 2026-10-02 sample of 50 Python package repositories had been
+converging by hand for months: the same Install SOP report field had been
 written five different ways, `line-length` has three values, and nothing
 stopped any of it coming back after the last cleanup.
 
@@ -15,7 +15,7 @@ with `--contract`) reads that file, so a criterion is never written down twice.
 
 | | [`repo_contract.json`](repo-contract.md) (`R0xx`) | `adapter_contract.json` (`A0xx`) |
 |---|---|---|
-| Applies to | every repository in the sweep | the 50 repositories that ship a Python package |
+| Applies to | every repository in the sweep | repositories listed in the adapter manifest |
 | Subject | configuration and documentation hygiene | Python interface surface and code conventions |
 | Manifests | [`contract/repositories.json`](../contract/repositories.json) | [`contract/adapter_repositories.json`](../contract/adapter_repositories.json) |
 | Sweep | `repo-contract-nightly.yml` | `adapter-contract-nightly.yml` |
@@ -208,8 +208,8 @@ finding.
 ### Why A013 and A014 are warnings
 
 Both rules describe a gap that is expensive to close rather than a defect, so
-they report without failing. 8 of the 50 swept adapters ship a `doctor` module
-today (openusd, material-maker, wwise, freecad, sketchup, openscad, liquigen,
+they report without failing. In the 2026-10-02 sample, 8 of the 50 adapters shipped a `doctor` module
+(openusd, material-maker, wwise, freecad, sketchup, openscad, liquigen,
 capcut), and A013 flags **28** of the 45 packages the sweep could read. A014 is
 the sharper of the two: it flags **27**, including five of those eight
 (capcut, material-maker, openscad, sketchup, wwise), because a doctor that

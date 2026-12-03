@@ -5,18 +5,18 @@ Organization-level defaults and shared automation for the [dcc-mcp](https://gith
 ## Release integrity
 
 A GitHub release and the matching PyPI upload are produced by two separate steps, so a
-release can exist on GitHub while the package never reaches PyPI. Nothing in the current
-gates compares the two, which lets a broken publish stay green indefinitely.
+release can exist on GitHub while the package never reaches PyPI. The release-integrity
+gate compares the two for the configured repository/package pairs.
 
 `.github/workflows/release-integrity.yml` closes that gap: for every repository/package
 pair it compares the newest GitHub release tag (leading `v` stripped) against
 `https://pypi.org/pypi/<package>/json` and **fails on a mismatch**.
 
 - `release-integrity.yml` - the reusable check (`workflow_call` + `workflow_dispatch`).
-- `release-integrity-nightly.yml` - runs the check daily over the built-in manifest: every
-  dcc-mcp repository that publishes to a project that exists on PyPI (36 repositories /
-  38 packages, including `dcc-mcp-core`, which also publishes `dcc-mcp-server` and
-  `dcc-mcp-core-semantic`). The manifest is written out twice, as the `repositories`
+- `release-integrity-nightly.yml` - runs the check daily over the built-in manifest,
+  including `dcc-mcp-core`, `dcc-mcp-server` and `dcc-mcp-core-semantic`. The list is
+  the configured sweep, not an automatically discovered inventory of every PyPI project.
+  The manifest is written out twice, as the `repositories`
   default of **both** the `workflow_call` and the `workflow_dispatch` inputs in
   `release-integrity.yml`; update **both** copies and keep them identical, because the
   nightly schedule only reads the `workflow_call` one.
@@ -183,19 +183,18 @@ JSON under `contract/`, never in the script.
 | Contract | Ids | Applies to | Docs |
 |---|---|---|---|
 | `contract/repo_contract.json` | `R0xx` | every repository | [docs/repo-contract.md](docs/repo-contract.md) |
-| `contract/adapter_contract.json` | `A0xx` | the 50 repositories shipping a Python package | [docs/adapter-contract.md](docs/adapter-contract.md) |
+| `contract/adapter_contract.json` | `A0xx` | repositories listed in `contract/adapter_repositories.json` | [docs/adapter-contract.md](docs/adapter-contract.md) |
 
 ### Adapter contract
 
-The 50 dcc-mcp repositories that ship a Python package had converged on nothing: five
+The 2026-10-02 sample of 50 Python package repositories had converged on nothing: five
 spellings of the Install SOP report's `schema_version` field, three `line-length` values,
 a 54-patch spread of `dcc-mcp-core` floors, and 6 of 50 with a pre-commit config. The
 adapter contract turns that into a gate.
 
 - `adapter-contract-nightly.yml` - sweeps every repository in
   `contract/adapter_repositories.json` once a day, with `--profile strict --fail-on error`,
-  so the two baseline rules block regressions and the four convergence rules are emitted as
-  the stock-take list.
+  so baseline errors block regressions and advisory findings form the stock-take list.
 - `contract/adapter_contract.json` - the rules. `A001` (no reference to Core's deprecated
   `INSTALL_SOP_SCHEMA_VERSION`) and `A003` (a declared Core dependency pins a lower bound)
   are errors in `baseline`; `A002`, `A004`, `A005` and `A006` are warnings in `strict`.

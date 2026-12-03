@@ -12,7 +12,7 @@ repository contract that every `dcc-mcp` repository is checked against.
 | `contract/repo_contract.json` | Machine-readable repository contract (`R0xx`): rules, severities, root allowlist. **Single source of truth.** |
 | `contract/adapter_contract.json` | Machine-readable Python adapter contract (`A0xx`): interface and code-convention rules. **Single source of truth.** |
 | `contract/repositories.json` | Manifest of repositories swept nightly by the `R0xx` contract gate. |
-| `contract/adapter_repositories.json` | Manifest of the 50 Python package repositories swept nightly by the `A0xx` contract gate. |
+| `contract/adapter_repositories.json` | Manifest of Python package repositories swept nightly by the `A0xx` contract gate. |
 | `scripts/check_*.py` | The gates. Stdlib-only, no third-party imports. |
 | `tests/` | `unittest` suites, run with `python -m unittest discover -s tests -v`. |
 | `.github/workflows/` | Reusable (`workflow_call`) workflows plus the org-wide nightly sweeps. |
