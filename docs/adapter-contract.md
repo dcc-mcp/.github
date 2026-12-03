@@ -110,7 +110,7 @@ edits:
   `schema_artifact_revision`, a constant named `ARTIFACT_SCHEMA_VERSION`. The
   value is already correct and only the name is deprecated, so **rename** it to
   `INSTALL_SOP_SCHEMA_REVISION`. This is the case in 8 of the 12 repositories
-  that report A001 today.
+  that reported A001 in the 2026-10-02 sample.
 - The value feeds a report's **`schema_version`** field, or is a vestigial
   import that nothing reads. **Delete** the reference and read the field from
   `install_sop_report_schema_version()`.
@@ -118,7 +118,7 @@ edits:
 **Never rename to make the gate go green.** Where the value reaches a
 report's `schema_version`, renaming keeps the artifact revision flowing into a
 field the schema pins at `1` — the defect survives the rename and becomes harder
-to spot (PIP-3990's root cause). `dcc-mcp-sketchup` is that case today:
+to spot (PIP-3990's root cause). `dcc-mcp-sketchup` was that case in the sample:
 `return declared if isinstance(declared, int) else INSTALL_SOP_SCHEMA_VERSION`
 silently publishes the artifact revision whenever the schema cannot be read.
 
@@ -160,11 +160,11 @@ used). Neither direction is usable as a gate.
 ### Why A002 is a warning
 
 Every hand-rolled `FALLBACK_REPORT_SCHEMA_VERSION = 1` is a second source of
-truth for the schema `const` — 13 of them across 12 repositories today.
+truth for the schema `const` — 13 of them across 12 repositories in the sample.
 Converging on
 `install_sop_report_schema_version()` first needs the repository's Core floor
 raised to `>=0.20.40`, because that is the release the API landed in — and the
-highest floor any repository declares today is `>=0.20.36` (autocad, cinema4d,
+highest floor recorded in that sample was `>=0.20.36` (autocad, cinema4d,
 freecad, openscad, sketchup). Raising 50 floors is PIP-4101's job, not this
 gate's, so the rule reports the gap and does not fail on it.
 
@@ -208,7 +208,7 @@ finding.
 ### Why A013 and A014 are warnings
 
 Both rules describe a gap that is expensive to close rather than a defect, so
-they report without failing. In the 2026-10-02 sample, 8 of the 50 adapters shipped a `doctor` module
+they report without failing. In the 2026-10-03 sample, 8 of the 50 adapters shipped a `doctor` module
 (openusd, material-maker, wwise, freecad, sketchup, openscad, liquigen,
 capcut), and A013 flags **28** of the 45 packages the sweep could read. A014 is
 the sharper of the two: it flags **27**, including five of those eight
@@ -268,7 +268,7 @@ at all is still left to A005 — one gap, one finding.
 **A004** resolves `line-length` the way ruff itself does: a standalone
 `ruff.toml` or `.ruff.toml` wins, and only then does `[tool.ruff]` in
 `pyproject.toml` apply. This is a latent-false-positive fix rather than a new
-check — no registered repository uses a standalone configuration today, but the
+check — no registered repository used a standalone configuration in the sample, but the
 moment one does, reading only `pyproject.toml` would report "declares no
 line-length" when the setting is simply in the other file. A004 reports a
 `[tool.ruff]` table that omits `line-length`, because ruff would then fall back
@@ -350,7 +350,7 @@ that is clean, then move the promotion into the contract default. Concretely:
 1. **A001/A003** — already errors. A001 needs no Core floor change, so it is
    the cheapest rule to clear: 8 of the 12 repositories are a one-line rename to
    `INSTALL_SOP_SCHEMA_REVISION`, and the other 4 delete a vestigial import. Do
-   this first, because A001 is the only rule whose nightly output is red today.
+   this first in the historical plan, because A001 was the only rule whose nightly output was red at the time.
 2. **A004** — raise the 30 repositories on `line-length = 100` to `120` and
    declare it in the 3 that omit it. Reformatting is one `ruff format` run per
    repository; it belongs in a dedicated PR so it does not bury review signal.
@@ -410,10 +410,10 @@ Adding a rule means a `rules` entry plus a handler in `RULES`;
 - **Host-side language implementations** — SketchUp's Ruby bridge, C4D's
   `c4dpy`, the `dotnet` tree in `dcc-mcp-office`. The contract constrains the
   Python interface surface only.
-- **`doctor` and `compat` module coverage** (8/50 and 5/50 today). Both are
-  capability questions, not interface-contract questions, and capability
-  standards are being defined separately in PIP-3974 (S1–S6). Adding a rule here
-  would set the bar before that work has decided what the bar is.
+- **Full `doctor` and `compat` behavior**. A013 and A014 provide advisory
+  presence and validation checks, but do not establish complete capability
+  coverage. The historical sample found 8/50 and 5/50 modules respectively;
+  broader capability standards are separate work in PIP-3974 (S1–S6).
 - **A single `requires-python` value** — see above.
 - **CI workflow count and shape** (1 to 23 workflows per repository). The spread
   is real but the target is not agreed; a rule would only encode a guess.
