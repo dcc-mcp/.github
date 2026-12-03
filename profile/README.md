@@ -45,9 +45,10 @@ and configuration.
 | Build or improve a DCC-MCP adapter and runtime | [`@loonghao/dcc-mcp-creator`](https://clawhub.ai/loonghao/skills/dcc-mcp-creator) |
 | Create, validate, or improve a DCC-specific Skill package | [`@loonghao/dcc-mcp-skills-creator`](https://clawhub.ai/loonghao/skills/dcc-mcp-skills-creator) |
 
-The `dcc-mcp` Skill guides agents through `dcc-mcp-cli`: find a running
+The `dcc-mcp` Skill guides agents through `dccmcp`: find a running
 application and its available tools, read the selected tool's parameter
 definition (schema), validate the arguments, call the tool, and check the result.
+Some installations also provide `dcc-mcp-cli` as a compatibility command.
 These typed tools define their inputs, outputs, and argument types so agents
 can inspect requirements before calling them. When a call fails, the Skill
 guides agents to preserve traces and submit a sanitized report to the responsible
@@ -72,7 +73,7 @@ verification.
 
 ### Cloud agent workflows
 
-Use DCC-MCP's typed tools through MCP or `dcc-mcp-cli` to inspect scenes, make
+Use DCC-MCP's typed tools through MCP or `dccmcp` to inspect scenes, make
 scoped edits, export assets, and verify outputs. Depending on the platform's
 interfaces and available software, the DCC application can run in the agent's
 cloud computer or on an authorized workstation connected through a secured
@@ -201,8 +202,8 @@ Agents should search the latest catalog to confirm package availability before
 installation:
 
 ```bash
-dcc-mcp-cli marketplace search --query "<capability>" --limit 20
-dcc-mcp-cli marketplace install <package_name> --dcc <dcc_name>
+dccmcp marketplace search --query "<capability>" --limit 20
+dccmcp marketplace install <package_name> --dcc <dcc_name>
 ```
 
 #### Rigging, procedural authoring, and UI automation

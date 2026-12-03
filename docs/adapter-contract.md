@@ -44,7 +44,7 @@ without a `pyproject.toml` and belongs here.
 | A007 | `adapter-python-package` — registration has a Core-linked package | warning | warning | applicability |
 | A011 | `report-schema-version-source` — direct report fields do not use literals or artifact revisions | — | warning | interface |
 | A013 | `doctor-module-present` — an adapter that installs ships a `doctor` self-check | — | warning | interface |
-| A014 | `report-validates-against-schema` — a real report runs through `validate_install_sop_report()` | — | warning | interface |
+| A014 | `report-validates-against-schema` — a test or workflow mentions a report validator; this does not prove execution | — | warning | interface |
 | A021 | `ruff-config-present` — the repository configures ruff at all | — | warning | convention |
 | A024 | `release-please-present` — release-please config and manifest exist | — | warning | convention |
 | A030 | `runtime-mode-declared` — actual host/external Python boundary is explicit | — | warning | runtime |

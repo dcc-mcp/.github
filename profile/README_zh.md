@@ -43,7 +43,7 @@ Skill 是供 Agent 使用的任务指南。操作已接入的应用，从 `dcc-m
 | 开发或改进 DCC-MCP 适配器及其运行环境 | [`@loonghao/dcc-mcp-creator`](https://clawhub.ai/loonghao/skills/dcc-mcp-creator) |
 | 为特定 DCC 应用创建、验证或改进 Skill 包 | [`@loonghao/dcc-mcp-skills-creator`](https://clawhub.ai/loonghao/skills/dcc-mcp-skills-creator) |
 
-通常由 `dcc-mcp` Skill 指导 Agent 使用 `dcc-mcp-cli`：先找到正在运行的应用和
+通常由 `dcc-mcp` Skill 指导 Agent 使用 `dccmcp`：先找到正在运行的应用和
 可用工具，再阅读工具的参数定义（schema），校验参数后调用，最后检查结果。这些工具
 有明确的输入、输出和参数类型，便于 Agent 在调用前了解要求。遇到问题时，Skill 会
 指导 Agent 保留调用记录，将脱敏后的报告提交到负责该功能的 Skill、适配器或 Core 仓库。
@@ -66,7 +66,7 @@ Skill 是供 Agent 使用的任务指南。操作已接入的应用，从 `dcc-m
 
 ### 云 Agent 工作流
 
-通过 MCP 或 `dcc-mcp-cli` 调用 DCC-MCP 的类型化工具，检查场景、执行限定范围的
+通过 MCP 或 `dccmcp` 调用 DCC-MCP 的类型化工具，检查场景、执行限定范围的
 编辑、导出素材并验证产物。根据平台提供的接口和可用软件，DCC 应用可以运行在 Agent
 的云电脑中，也可以运行在通过安全网关连接的已授权工作站上。
 
@@ -173,8 +173,8 @@ Core 与适配器负责连接应用、调度主线程、调用路由、权限控
 中查找。安装前，Agent 应先搜索最新目录，确认可用的软件包：
 
 ```bash
-dcc-mcp-cli marketplace search --query "<capability>" --limit 20
-dcc-mcp-cli marketplace install <package_name> --dcc <dcc_name>
+dccmcp marketplace search --query "<capability>" --limit 20
+dccmcp marketplace install <package_name> --dcc <dcc_name>
 ```
 
 #### 角色绑定、程序化制作与界面自动化

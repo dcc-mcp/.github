@@ -52,8 +52,9 @@ jobs:
       grace_minutes: "30"
 ```
 
-Omit `repositories` to use the built-in manifest of every PyPI-publishing dcc-mcp
-repository. Set `strict: true` to fail on tolerated mismatches as well.
+Omit `repositories` to use the configured built-in manifest. It is not an
+automatically discovered list of every PyPI-publishing repository. Set `strict: true`
+to fail on tolerated mismatches as well.
 
 `tests/test_release_integrity_manifest.py` asserts the two copies stay identical, so a
 half-applied manifest edit fails the Profile contract workflow instead of silently
@@ -87,30 +88,27 @@ pull request frequently means "an approval request was invalidated by the merge"
 "a test failed". Treating it as red is as wrong as treating it as green, and it sends
 the next reader looking for a test failure that does not exist.
 
-`scripts/check_release_ci_gate.py` therefore never trusts `conclusion`. It counts
-**jobs**, and returns one of four verdicts:
+`scripts/check_release_ci_gate.py` considers run status, conclusion and job counts,
+rather than relying on the conclusion alone. It returns one of four verdicts:
 
 | Verdict | Meaning | Mergeable |
 |---|---|---|
-| `green` | every run completed successfully and at least one job ran | yes |
-| `red` | a run executed jobs and did not succeed | no |
+| `green` | at least one job ran and no run was classified as pending or unsuccessful | yes |
+| `red` | a run executed jobs and had an unsuccessful conclusion | no |
 | `pending` | a run has not finished yet | no |
-| `no_evidence` | no run produced a single job | no |
+| `no_evidence` | no job ran, an approval is pending, or an unsuccessful run had zero jobs | no |
 
 `no_evidence` carries a reason: `awaiting_approval` (a run sits in the approval queue),
-`approval_invalidated` (a zero-job failure — a workflow that never ran, usually an
-approval overtaken by the merge), or `no_runs` (nothing was ever triggered). Partial
-evidence is not green either: if CI passed but E2E produced a run that executed zero
-jobs, the verdict is `no_evidence`, because merging ships a version only part of the
-suite saw.
+`approval_invalidated` (an unsuccessful zero-job run), or `no_runs` (no run produced
+a job). For example, a passing CI run plus a cancelled zero-job E2E run gives
+`no_evidence`.
 
-Be precise about the limit of that rule, because the difference matters to anyone
-writing automation against this gate. What is caught is a suite that **produced a run
-which executed no jobs**. A suite that was **never triggered at all** is invisible
-here — if a pull request has only a CI run and no E2E run object exists, the verdict is
-`green`. Telling those two apart needs a per-repository list of which suites are
-expected, which this check does not have. Do not read `green` as "every suite in the
-repository passed"; read it as "every run that exists produced jobs and succeeded".
+The check does not establish that every expected suite ran. A suite that never
+triggered has no run object, and a successful zero-job run can coexist with a
+successful run that has jobs while the verdict is `green`. A per-repository list of
+expected suites and stronger per-run evidence checks would be needed to close those
+gaps. Do not read `green` as proof that every suite or every existing run produced
+jobs and passed.
 
 ### Sweeping the open release pull requests
 
