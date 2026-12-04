@@ -2,6 +2,46 @@
 
 Organization-level defaults and shared automation for the [dcc-mcp](https://github.com/dcc-mcp) organization.
 
+## Install the CLI
+
+Install the standalone `dccmcp` CLI from the [dcc-mcp-cli](https://github.com/dcc-mcp/dcc-mcp-cli)
+repository. Its installer puts `dccmcp` on `PATH` and creates `dcc-mcp-cli` as a
+compatibility alias for existing scripts. The shared runtime contracts and
+libraries remain in `dcc-mcp-core`; the CLI follows its own release line.
+
+Linux and macOS:
+
+```bash
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+```
+
+Windows PowerShell:
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+```
+
+Verify the installation and enable the gateway and adapter Skills needed for
+your DCC applications:
+
+```bash
+dccmcp --version
+dccmcp list
+dccmcp install --help
+```
+
+See the [CLI README](https://github.com/dcc-mcp/dcc-mcp-cli#install) and the
+[agent guide](https://dcc-mcp.github.io/agents) for current installers,
+self-update commands, and application-specific setup. `dccmcp marketplace search`
+and `dccmcp marketplace install <package_name> --dcc <dcc_name>` add optional
+Skills from the official catalog. Existing `dcc-mcp-cli` automation can keep
+using the compatibility alias after switching its installation source to the
+CLI repository.
+
 ## Release integrity
 
 A GitHub release and the matching PyPI upload are produced by two separate steps, so a
