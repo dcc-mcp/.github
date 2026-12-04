@@ -27,9 +27,9 @@
 
 # DCC MCP
 
-**El cuerpo de producción para software creativo — basado en MCP, diseñado para ir más allá.**
+**El compañero (Buddy) de producción para software creativo — basado en MCP, diseñado para ir más allá.**
 
-DCC-MCP no sustituye a MCP; es una arquitectura `1 + 1 > 2`. Sobre la base del Model Context Protocol, su diseño va más allá para actuar como un **cuerpo (Soft DCC Body) y socio de producción** que permite a los agentes de IA operar Maya, Blender, Houdini, Unreal Engine y herramientas de estudio de forma conjunta.
+DCC-MCP no sustituye a MCP; es una arquitectura `1 + 1 > 2`. Sobre la base del Model Context Protocol, su diseño va más allá para actuar como un **compañero (Soft DCC Buddy) y socio de producción** que permite a los agentes de IA operar Maya, Blender, Houdini, Unreal Engine y herramientas de estudio de forma conjunta.
 
 - **Coproducción multi-DCC y despliegue en estudios**: descubrimiento unificado, control de permisos y monitoreo centralizado para grandes estudios.
 - **CUA nativo amigable con DCC**: Computer Use Agent (`dcc-cua`) adaptado a visores 3D, grafos de nodos e interfaces DCC complejas, complementando las APIs tipadas.
@@ -264,7 +264,9 @@ dccmcp marketplace install <package_name> --dcc <dcc_name>
 | [`dcc-game-pv-capture`](https://github.com/dcc-mcp/dcc-pipeline-publish) | Plan and preserve exact-window gameplay shots for HyperFrames PV editing |
 
 <!-- markdownlint-disable MD013 -->
-[![DCC-MCP Skill Marketplace](https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/docs/assets/admin-ui/admin-marketplace.png)](https://dcc-mcp.github.io/marketplace)
+[![DCC-MCP Skill Marketplace](./admin-ui-marketplace.png)](https://dcc-mcp.github.io/marketplace)
+
+![DCC-MCP Gateway Command Center](./admin-ui-overview.png)
 <!-- markdownlint-enable MD013 -->
 
 ## Inspeccionar llamadas de herramientas

@@ -27,9 +27,9 @@
 
 # DCC MCP
 
-**The production body for creative software — built on MCP, designed to go beyond it.**
+**The production buddy for creative software — built on MCP, designed to go beyond it.**
 
-DCC-MCP is not here to replace MCP. It is a `1 + 1 > 2` architecture: while grounded in the Model Context Protocol, its design goes further — acting as a **soft DCC body and production partner** that lets AI agents operate Maya, Blender, Houdini, Unreal Engine, and studio tools together.
+DCC-MCP is not here to replace MCP. It is a `1 + 1 > 2` architecture: while grounded in the Model Context Protocol, its design goes further — acting as a **soft DCC buddy and production partner** that lets AI agents operate Maya, Blender, Houdini, Unreal Engine, and studio tools together.
 
 - **Multi-DCC Co-Production & Studio-Scale Deployment**: Orchestrate multiple creative apps in one unified pipeline with shared discovery, permission gates, and centralized gateway monitoring — built for large studio rollouts.
 - **Native DCC-Friendly CUA**: Built-in Computer Use Agent (`dcc-cua`) tailored for 3D viewports, node graphs, and complex DCC UIs, working hand-in-hand with typed APIs.
@@ -264,7 +264,7 @@ dccmcp marketplace install <package_name> --dcc <dcc_name>
 | [`dcc-game-pv-capture`](https://github.com/dcc-mcp/dcc-pipeline-publish) | Plan and preserve exact-window gameplay shots for HyperFrames PV editing |
 
 <!-- markdownlint-disable MD013 -->
-[![DCC-MCP Skill Marketplace](https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/docs/assets/admin-ui/admin-marketplace.png)](https://dcc-mcp.github.io/marketplace)
+[![DCC-MCP Skill Marketplace](./admin-ui-marketplace.png)](https://dcc-mcp.github.io/marketplace)
 <!-- markdownlint-enable MD013 -->
 
 ## Inspect agent tool calls
@@ -274,6 +274,8 @@ activity. Teams can see which tools agents selected, where calls failed, and
 which Skills are used most often. Use those records to improve a description,
 parameter definition, or implementation, then check the changes through real
 calls.
+
+![DCC-MCP Gateway Command Center](./admin-ui-overview.png)
 
 ## Start here
 
