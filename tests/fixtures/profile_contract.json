@@ -9,13 +9,41 @@
         "https://github.com/dcc-mcp/dcc-mcp-core"
       ],
       "rows": [
-        ["Maya", "https://dcc-mcp.github.io/control/maya", "https://github.com/dcc-mcp/dcc-mcp-maya"],
-        ["3ds Max", "https://dcc-mcp.github.io/control/3ds-max", "https://github.com/dcc-mcp/dcc-mcp-3dsmax"],
-        ["Blender", "https://dcc-mcp.github.io/control/blender", "https://github.com/dcc-mcp/dcc-mcp-blender"],
-        ["Unreal Engine", "https://dcc-mcp.github.io/control/unreal-engine", "https://github.com/dcc-mcp/dcc-mcp-unreal"],
-        ["Unity", "https://dcc-mcp.github.io/control/unity", "https://github.com/dcc-mcp/dcc-mcp-unity"],
-        ["Tuanjie / 团结引擎", "https://dcc-mcp.github.io/control/unity", "https://github.com/dcc-mcp/dcc-mcp-unity"],
-        ["Godot", "https://dcc-mcp.github.io/control/godot", "https://github.com/dcc-mcp/dcc-mcp-godot"]
+        [
+          "Maya",
+          "https://dcc-mcp.github.io/control/maya",
+          "https://github.com/dcc-mcp/dcc-mcp-maya"
+        ],
+        [
+          "3ds Max",
+          "https://dcc-mcp.github.io/control/3ds-max",
+          "https://github.com/dcc-mcp/dcc-mcp-3dsmax"
+        ],
+        [
+          "Blender",
+          "https://dcc-mcp.github.io/control/blender",
+          "https://github.com/dcc-mcp/dcc-mcp-blender"
+        ],
+        [
+          "Unreal Engine",
+          "https://dcc-mcp.github.io/control/unreal-engine",
+          "https://github.com/dcc-mcp/dcc-mcp-unreal"
+        ],
+        [
+          "Unity",
+          "https://dcc-mcp.github.io/control/unity",
+          "https://github.com/dcc-mcp/dcc-mcp-unity"
+        ],
+        [
+          "Tuanjie / 团结引擎",
+          "https://dcc-mcp.github.io/control/unity",
+          "https://github.com/dcc-mcp/dcc-mcp-unity"
+        ],
+        [
+          "Godot",
+          "https://dcc-mcp.github.io/control/godot",
+          "https://github.com/dcc-mcp/dcc-mcp-godot"
+        ]
       ]
     },
     "README_zh.md": {
@@ -27,13 +55,363 @@
         "https://github.com/dcc-mcp/dcc-mcp-core"
       ],
       "rows": [
-        ["Maya", "https://dcc-mcp.github.io/zh/control/maya", "https://github.com/dcc-mcp/dcc-mcp-maya"],
-        ["3ds Max", "https://dcc-mcp.github.io/zh/control/3ds-max", "https://github.com/dcc-mcp/dcc-mcp-3dsmax"],
-        ["Blender", "https://dcc-mcp.github.io/zh/control/blender", "https://github.com/dcc-mcp/dcc-mcp-blender"],
-        ["Unreal Engine", "https://dcc-mcp.github.io/zh/control/unreal-engine", "https://github.com/dcc-mcp/dcc-mcp-unreal"],
-        ["Unity", "https://dcc-mcp.github.io/zh/control/unity", "https://github.com/dcc-mcp/dcc-mcp-unity"],
-        ["Tuanjie / 团结引擎", "https://dcc-mcp.github.io/zh/control/unity", "https://github.com/dcc-mcp/dcc-mcp-unity"],
-        ["Godot", "https://dcc-mcp.github.io/zh/control/godot", "https://github.com/dcc-mcp/dcc-mcp-godot"]
+        [
+          "Maya",
+          "https://dcc-mcp.github.io/zh/control/maya",
+          "https://github.com/dcc-mcp/dcc-mcp-maya"
+        ],
+        [
+          "3ds Max",
+          "https://dcc-mcp.github.io/zh/control/3ds-max",
+          "https://github.com/dcc-mcp/dcc-mcp-3dsmax"
+        ],
+        [
+          "Blender",
+          "https://dcc-mcp.github.io/zh/control/blender",
+          "https://github.com/dcc-mcp/dcc-mcp-blender"
+        ],
+        [
+          "Unreal Engine",
+          "https://dcc-mcp.github.io/zh/control/unreal-engine",
+          "https://github.com/dcc-mcp/dcc-mcp-unreal"
+        ],
+        [
+          "Unity",
+          "https://dcc-mcp.github.io/zh/control/unity",
+          "https://github.com/dcc-mcp/dcc-mcp-unity"
+        ],
+        [
+          "Tuanjie / 团结引擎",
+          "https://dcc-mcp.github.io/zh/control/unity",
+          "https://github.com/dcc-mcp/dcc-mcp-unity"
+        ],
+        [
+          "Godot",
+          "https://dcc-mcp.github.io/zh/control/godot",
+          "https://github.com/dcc-mcp/dcc-mcp-godot"
+        ]
+      ]
+    },
+    "README_ja.md": {
+      "identity": "DCC MCP",
+      "discovery_heading": "Agent エントリーポイント",
+      "table_heading": "Application",
+      "required_links": [
+        "https://dcc-mcp.github.io/",
+        "https://github.com/dcc-mcp/dcc-mcp-core"
+      ],
+      "rows": [
+        [
+          "Maya",
+          "https://dcc-mcp.github.io/control/maya",
+          "https://github.com/dcc-mcp/dcc-mcp-maya"
+        ],
+        [
+          "3ds Max",
+          "https://dcc-mcp.github.io/control/3ds-max",
+          "https://github.com/dcc-mcp/dcc-mcp-3dsmax"
+        ],
+        [
+          "Blender",
+          "https://dcc-mcp.github.io/control/blender",
+          "https://github.com/dcc-mcp/dcc-mcp-blender"
+        ],
+        [
+          "Unreal Engine",
+          "https://dcc-mcp.github.io/control/unreal-engine",
+          "https://github.com/dcc-mcp/dcc-mcp-unreal"
+        ],
+        [
+          "Unity",
+          "https://dcc-mcp.github.io/control/unity",
+          "https://github.com/dcc-mcp/dcc-mcp-unity"
+        ],
+        [
+          "Tuanjie / 团结引擎",
+          "https://dcc-mcp.github.io/control/unity",
+          "https://github.com/dcc-mcp/dcc-mcp-unity"
+        ],
+        [
+          "Godot",
+          "https://dcc-mcp.github.io/control/godot",
+          "https://github.com/dcc-mcp/dcc-mcp-godot"
+        ]
+      ]
+    },
+    "README_ko.md": {
+      "identity": "DCC MCP",
+      "discovery_heading": "Agent 시작점",
+      "table_heading": "Application",
+      "required_links": [
+        "https://dcc-mcp.github.io/",
+        "https://github.com/dcc-mcp/dcc-mcp-core"
+      ],
+      "rows": [
+        [
+          "Maya",
+          "https://dcc-mcp.github.io/control/maya",
+          "https://github.com/dcc-mcp/dcc-mcp-maya"
+        ],
+        [
+          "3ds Max",
+          "https://dcc-mcp.github.io/control/3ds-max",
+          "https://github.com/dcc-mcp/dcc-mcp-3dsmax"
+        ],
+        [
+          "Blender",
+          "https://dcc-mcp.github.io/control/blender",
+          "https://github.com/dcc-mcp/dcc-mcp-blender"
+        ],
+        [
+          "Unreal Engine",
+          "https://dcc-mcp.github.io/control/unreal-engine",
+          "https://github.com/dcc-mcp/dcc-mcp-unreal"
+        ],
+        [
+          "Unity",
+          "https://dcc-mcp.github.io/control/unity",
+          "https://github.com/dcc-mcp/dcc-mcp-unity"
+        ],
+        [
+          "Tuanjie / 团结引擎",
+          "https://dcc-mcp.github.io/control/unity",
+          "https://github.com/dcc-mcp/dcc-mcp-unity"
+        ],
+        [
+          "Godot",
+          "https://dcc-mcp.github.io/control/godot",
+          "https://github.com/dcc-mcp/dcc-mcp-godot"
+        ]
+      ]
+    },
+    "README_de.md": {
+      "identity": "DCC MCP",
+      "discovery_heading": "Agent-Einstiegspunkte",
+      "table_heading": "Application",
+      "required_links": [
+        "https://dcc-mcp.github.io/",
+        "https://github.com/dcc-mcp/dcc-mcp-core"
+      ],
+      "rows": [
+        [
+          "Maya",
+          "https://dcc-mcp.github.io/control/maya",
+          "https://github.com/dcc-mcp/dcc-mcp-maya"
+        ],
+        [
+          "3ds Max",
+          "https://dcc-mcp.github.io/control/3ds-max",
+          "https://github.com/dcc-mcp/dcc-mcp-3dsmax"
+        ],
+        [
+          "Blender",
+          "https://dcc-mcp.github.io/control/blender",
+          "https://github.com/dcc-mcp/dcc-mcp-blender"
+        ],
+        [
+          "Unreal Engine",
+          "https://dcc-mcp.github.io/control/unreal-engine",
+          "https://github.com/dcc-mcp/dcc-mcp-unreal"
+        ],
+        [
+          "Unity",
+          "https://dcc-mcp.github.io/control/unity",
+          "https://github.com/dcc-mcp/dcc-mcp-unity"
+        ],
+        [
+          "Tuanjie / 团结引擎",
+          "https://dcc-mcp.github.io/control/unity",
+          "https://github.com/dcc-mcp/dcc-mcp-unity"
+        ],
+        [
+          "Godot",
+          "https://dcc-mcp.github.io/control/godot",
+          "https://github.com/dcc-mcp/dcc-mcp-godot"
+        ]
+      ]
+    },
+    "README_fr.md": {
+      "identity": "DCC MCP",
+      "discovery_heading": "Points d'entrée Agent",
+      "table_heading": "Application",
+      "required_links": [
+        "https://dcc-mcp.github.io/",
+        "https://github.com/dcc-mcp/dcc-mcp-core"
+      ],
+      "rows": [
+        [
+          "Maya",
+          "https://dcc-mcp.github.io/control/maya",
+          "https://github.com/dcc-mcp/dcc-mcp-maya"
+        ],
+        [
+          "3ds Max",
+          "https://dcc-mcp.github.io/control/3ds-max",
+          "https://github.com/dcc-mcp/dcc-mcp-3dsmax"
+        ],
+        [
+          "Blender",
+          "https://dcc-mcp.github.io/control/blender",
+          "https://github.com/dcc-mcp/dcc-mcp-blender"
+        ],
+        [
+          "Unreal Engine",
+          "https://dcc-mcp.github.io/control/unreal-engine",
+          "https://github.com/dcc-mcp/dcc-mcp-unreal"
+        ],
+        [
+          "Unity",
+          "https://dcc-mcp.github.io/control/unity",
+          "https://github.com/dcc-mcp/dcc-mcp-unity"
+        ],
+        [
+          "Tuanjie / 团结引擎",
+          "https://dcc-mcp.github.io/control/unity",
+          "https://github.com/dcc-mcp/dcc-mcp-unity"
+        ],
+        [
+          "Godot",
+          "https://dcc-mcp.github.io/control/godot",
+          "https://github.com/dcc-mcp/dcc-mcp-godot"
+        ]
+      ]
+    },
+    "README_es.md": {
+      "identity": "DCC MCP",
+      "discovery_heading": "Puntos de entrada para Agent",
+      "table_heading": "Application",
+      "required_links": [
+        "https://dcc-mcp.github.io/",
+        "https://github.com/dcc-mcp/dcc-mcp-core"
+      ],
+      "rows": [
+        [
+          "Maya",
+          "https://dcc-mcp.github.io/control/maya",
+          "https://github.com/dcc-mcp/dcc-mcp-maya"
+        ],
+        [
+          "3ds Max",
+          "https://dcc-mcp.github.io/control/3ds-max",
+          "https://github.com/dcc-mcp/dcc-mcp-3dsmax"
+        ],
+        [
+          "Blender",
+          "https://dcc-mcp.github.io/control/blender",
+          "https://github.com/dcc-mcp/dcc-mcp-blender"
+        ],
+        [
+          "Unreal Engine",
+          "https://dcc-mcp.github.io/control/unreal-engine",
+          "https://github.com/dcc-mcp/dcc-mcp-unreal"
+        ],
+        [
+          "Unity",
+          "https://dcc-mcp.github.io/control/unity",
+          "https://github.com/dcc-mcp/dcc-mcp-unity"
+        ],
+        [
+          "Tuanjie / 团结引擎",
+          "https://dcc-mcp.github.io/control/unity",
+          "https://github.com/dcc-mcp/dcc-mcp-unity"
+        ],
+        [
+          "Godot",
+          "https://dcc-mcp.github.io/control/godot",
+          "https://github.com/dcc-mcp/dcc-mcp-godot"
+        ]
+      ]
+    },
+    "README_pt.md": {
+      "identity": "DCC MCP",
+      "discovery_heading": "Pontos de entrada para Agent",
+      "table_heading": "Application",
+      "required_links": [
+        "https://dcc-mcp.github.io/",
+        "https://github.com/dcc-mcp/dcc-mcp-core"
+      ],
+      "rows": [
+        [
+          "Maya",
+          "https://dcc-mcp.github.io/control/maya",
+          "https://github.com/dcc-mcp/dcc-mcp-maya"
+        ],
+        [
+          "3ds Max",
+          "https://dcc-mcp.github.io/control/3ds-max",
+          "https://github.com/dcc-mcp/dcc-mcp-3dsmax"
+        ],
+        [
+          "Blender",
+          "https://dcc-mcp.github.io/control/blender",
+          "https://github.com/dcc-mcp/dcc-mcp-blender"
+        ],
+        [
+          "Unreal Engine",
+          "https://dcc-mcp.github.io/control/unreal-engine",
+          "https://github.com/dcc-mcp/dcc-mcp-unreal"
+        ],
+        [
+          "Unity",
+          "https://dcc-mcp.github.io/control/unity",
+          "https://github.com/dcc-mcp/dcc-mcp-unity"
+        ],
+        [
+          "Tuanjie / 团结引擎",
+          "https://dcc-mcp.github.io/control/unity",
+          "https://github.com/dcc-mcp/dcc-mcp-unity"
+        ],
+        [
+          "Godot",
+          "https://dcc-mcp.github.io/control/godot",
+          "https://github.com/dcc-mcp/dcc-mcp-godot"
+        ]
+      ]
+    },
+    "README_ru.md": {
+      "identity": "DCC MCP",
+      "discovery_heading": "Точки входа Agent",
+      "table_heading": "Application",
+      "required_links": [
+        "https://dcc-mcp.github.io/",
+        "https://github.com/dcc-mcp/dcc-mcp-core"
+      ],
+      "rows": [
+        [
+          "Maya",
+          "https://dcc-mcp.github.io/control/maya",
+          "https://github.com/dcc-mcp/dcc-mcp-maya"
+        ],
+        [
+          "3ds Max",
+          "https://dcc-mcp.github.io/control/3ds-max",
+          "https://github.com/dcc-mcp/dcc-mcp-3dsmax"
+        ],
+        [
+          "Blender",
+          "https://dcc-mcp.github.io/control/blender",
+          "https://github.com/dcc-mcp/dcc-mcp-blender"
+        ],
+        [
+          "Unreal Engine",
+          "https://dcc-mcp.github.io/control/unreal-engine",
+          "https://github.com/dcc-mcp/dcc-mcp-unreal"
+        ],
+        [
+          "Unity",
+          "https://dcc-mcp.github.io/control/unity",
+          "https://github.com/dcc-mcp/dcc-mcp-unity"
+        ],
+        [
+          "Tuanjie / 团结引擎",
+          "https://dcc-mcp.github.io/control/unity",
+          "https://github.com/dcc-mcp/dcc-mcp-unity"
+        ],
+        [
+          "Godot",
+          "https://dcc-mcp.github.io/control/godot",
+          "https://github.com/dcc-mcp/dcc-mcp-godot"
+        ]
       ]
     }
   },

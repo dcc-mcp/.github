@@ -5,7 +5,15 @@
 </p>
 
 <p align="center">
-  English | <a href="./README_zh.md">中文</a>
+  <a href="./README.md">English</a> ·
+  <a href="./README_zh.md">中文</a> ·
+  <a href="./README_ja.md">日本語</a> ·
+  <a href="./README_ko.md">한국어</a> ·
+  <a href="./README_de.md">Deutsch</a> ·
+  <a href="./README_fr.md">Français</a> ·
+  <a href="./README_es.md">Español</a> ·
+  <a href="./README_pt.md">Português</a> ·
+  <a href="./README_ru.md">Русский</a>
 </p>
 
 <p align="center">
@@ -19,18 +27,13 @@
 
 # DCC MCP
 
-**Connect AI agents to creative tools for scene editing, asset processing, and production workflows.**
+**The production body for creative software — built on MCP, designed to go beyond it.**
 
-DCC-MCP helps artists, technical artists, and tool developers connect AI agents
-to applications such as Maya, Blender, and Houdini. DCC stands for Digital
-Content Creation; MCP stands for Model Context Protocol, an interface between
-AI applications and external tools. An agent can call these tools to carry out
-a task and check the results.
+DCC-MCP is not here to replace MCP. It is a `1 + 1 > 2` architecture: while grounded in the Model Context Protocol, its design goes further — acting as a **soft DCC body and production partner** that lets AI agents operate Maya, Blender, Houdini, Unreal Engine, and studio tools together.
 
-Alongside desktop DCC applications, DCC-MCP connects game engines, 2D design
-tools, production systems, asset services, profilers, and custom studio software.
-They share application discovery, tool calls, permission checks, and monitoring.
-DCC-MCP provides the connections; you choose the agent.
+- **Multi-DCC Co-Production & Studio-Scale Deployment**: Orchestrate multiple creative apps in one unified pipeline with shared discovery, permission gates, and centralized gateway monitoring — built for large studio rollouts.
+- **Native DCC-Friendly CUA**: Built-in Computer Use Agent (`dcc-cua`) tailored for 3D viewports, node graphs, and complex DCC UIs, working hand-in-hand with typed APIs.
+- **Extensible Skill Marketplace**: Discover, share, and deploy reusable production Skills across modeling, lookdev, rigging, asset pipelines, and game delivery.
 
 ## Agent entry points
 

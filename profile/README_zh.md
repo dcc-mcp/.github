@@ -5,7 +5,15 @@
 </p>
 
 <p align="center">
-  <a href="./README.md">English</a> | 中文
+  <a href="./README.md">English</a> ·
+  <a href="./README_zh.md">中文</a> ·
+  <a href="./README_ja.md">日本語</a> ·
+  <a href="./README_ko.md">한국어</a> ·
+  <a href="./README_de.md">Deutsch</a> ·
+  <a href="./README_fr.md">Français</a> ·
+  <a href="./README_es.md">Español</a> ·
+  <a href="./README_pt.md">Português</a> ·
+  <a href="./README_ru.md">Русский</a>
 </p>
 
 <p align="center">
@@ -19,17 +27,13 @@
 
 # DCC MCP
 
-**让 AI 智能体调用创作工具，完成场景编辑、素材处理和制作流程。**
+**创意软件的生产级“躯干”与协作伙伴——基于 MCP，却不止于 MCP。**
 
-DCC-MCP 面向美术师、技术美术和工具开发者，将 AI 智能体（Agent）连接到 Maya、
-Blender、Houdini 等创作应用。DCC 是 Digital Content Creation（数字内容创作）的
-缩写；MCP 是 Model Context Protocol（模型上下文协议），用于连接 AI 应用与外部工具。
-Agent 可以按照任务调用这些工具，并检查执行结果。
+DCC-MCP 并不是为了替代 MCP，而是一个 `1 + 1 > 2` 的工程方案：它以 Model Context Protocol 为底座，但在设计上已超越传统协议，更像是连接各类创意软件（Soft DCC）的 **Body 与生产伙伴**，让 AI Agent 能够真正理解并协同操控你的制作管线。
 
-除了桌面 DCC 应用，DCC-MCP 还连接游戏引擎、二维设计工具、生产管理系统、素材服务、
-性能分析工具和工作室自研软件。这些应用都通过统一机制完成应用发现、工具调用、
-权限检查和运行状态监控。
-DCC-MCP 提供这些连接能力，你可以选择适合自己的 Agent。
+- **多软件联合生产，助力大型 Studio 部署**：通过统一的应用发现、权限门控与网关监控，让 Agent 协同调度 Maya、Blender、Houdini、Unreal Engine 等工具，轻松支撑大型工作室规模化落地。
+- **原生对 DCC 友好的 CUA**：内置面向三维视口、节点图与复杂创意软件界面的 Computer Use Agent（`dcc-cua`），与底层类型化 API 互补协同。
+- **可扩展的技能市场（Marketplace）**：提供覆盖建模、材质灯光、绑定、资产管线与游戏交付的可复用 Skill，开箱即用并支持团队持续扩展。
 
 ## Agent 入口
 
