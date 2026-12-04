@@ -1,7 +1,7 @@
 <!-- markdownlint-disable MD013 MD033 MD041 -->
 
 <p align="center">
-  <img src="./dcc-mcp-pipeline-banner.png" alt="DCC-MCP connects film and game production tools">
+  <a href="https://github.com/dcc-mcp/dcc-buddy"><img src="./dcc-mcp-voxy-banner.gif" alt="Voxy observes Blender, Houdini and Unreal Engine, hands tasks to Rig, Param and Lookdev specialists, and verifies each result"></a>
 </p>
 
 <p align="center">
