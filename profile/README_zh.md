@@ -1,7 +1,7 @@
 <!-- markdownlint-disable MD013 MD033 MD041 -->
 
 <p align="center">
-  <img src="./dcc-mcp-pipeline-banner.png" alt="DCC-MCP 连接电影与游戏制作工具">
+  <a href="https://github.com/dcc-mcp/dcc-buddy"><img src="./dcc-mcp-voxy-banner.gif" alt="Voxy 观察 Blender、Houdini 和 Unreal Engine，把任务分派给 Rig、Param 和 Lookdev 专员，并逐项校验结果"></a>
 </p>
 
 <p align="center">
@@ -30,14 +30,6 @@ Agent 可以按照任务调用这些工具，并检查执行结果。
 性能分析工具和工作室自研软件。这些应用都通过统一机制完成应用发现、工具调用、
 权限检查和运行状态监控。
 DCC-MCP 提供这些连接能力，你可以选择适合自己的 Agent。
-
-<p align="center">
-  <a href="https://github.com/dcc-mcp/dcc-buddy">
-    <img src="./dcc-mcp-voxy-banner.gif" alt="Voxy 观察 Blender、Houdini 和 Unreal Engine，把任务分派给 Rig、Param 和 Lookdev 专员，并逐项校验结果">
-  </a>
-</p>
-
-<p align="center"><sub><a href="https://github.com/dcc-mcp/dcc-buddy">DCC-Buddy</a> 的 Voxy 会实时展示 Agent 的每一步：观察、规划、执行、校验。</sub></p>
 
 ## Agent 入口
 
