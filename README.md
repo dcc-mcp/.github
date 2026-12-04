@@ -222,3 +222,49 @@ python scripts/check_repo_contract.py \
 
 `profile/README.md` is the organization profile. `profile-contract.yml` validates it on
 every change, and `scripts/check_profile_contract.py` is the check behind it.
+
+## Dependency automation (Renovate preset)
+
+`default.json` defines the shared organization-wide [Renovate](https://docs.renovatebot.com/)
+preset (`github>dcc-mcp/.github`, also reachable explicitly via
+`github>dcc-mcp/.github//.github/renovate-preset.json`).
+
+### What the preset covers
+
+- **High-priority internal ecosystem updates (`groupName: "dcc-mcp ecosystem"`)**:
+  tracks Rust, PyPI, npm, and Git dependencies matching `dcc-mcp-core`, `dcc-mcp-*`,
+  `dcc-buddy*`, `dcc-cua*`, `ipckit`, `auroraview*`, and `@auroraview/*` with
+  `schedule: ["at any time"]` and `prPriority: 10` in dedicated pull requests rather than
+  batching them with weekly third-party updates.
+- **Cross-repository regex `customManagers`**:
+  - `config/sidecars.json` (`**/sidecars.json`): tracks `"repository"` + `"releaseTag"`
+    pairs against `github-releases` (for example `dcc-mcp/dcc-mcp-core`,
+    `dcc-mcp/dcc-mcp-cli`, and `dcc-mcp/dcc-buddy` sidecar binaries in
+    `dcc-mcp-desktop`).
+  - `Cargo.toml` (`**/Cargo.toml`): tracks `git = "https://github.com/(dcc-mcp/...|loonghao/...)", tag = "v..."`
+    pins against `github-tags` (for example `dcc-mcp-core` workspace crates consumed by
+    `dcc-mcp-cli`).
+- **Grouped third-party minor/patch updates**:
+  groups `cargo`, `pep621` / `pip_requirements`, `npm`, `github-actions`, and `pre-commit`
+  minor/patch bumps with `automerge: true` (`automergeType: "pr"`).
+
+### Inheriting the preset in downstream repositories
+
+Add `renovate.json` at the repository root of any `dcc-mcp` adapter, CLI, desktop, or
+core repository:
+
+```json
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "github>dcc-mcp/.github"
+  ]
+}
+```
+
+Repositories with extra constraints can append repository-specific `ignorePaths` or
+`packageRules` (for example `crates/workspace-hack/Cargo.toml` or Python 3.7 runner guards
+in `dcc-mcp-core`). Pair `renovate.json` with `.github/dependabot.yml` (weekly schedule,
+grouped minor/patch updates) so GitHub's native security and ecosystem graph stays active
+even in forks or environments without the Renovate GitHub App enabled.
