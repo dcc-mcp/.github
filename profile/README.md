@@ -27,12 +27,13 @@
 
 # DCC MCP
 
-**The production buddy for creative software — built on MCP, designed to go beyond it.**
+**The production harness for creative software — built on MCP, engineered to amplify stronger models.**
 
-DCC-MCP is not here to replace MCP. It is a `1 + 1 > 2` architecture: while grounded in the Model Context Protocol, its design goes further — acting as a **soft DCC buddy and production partner** that lets AI agents operate Maya, Blender, Houdini, Unreal Engine, and studio tools together.
+DCC-MCP is not here to replace MCP. It is a `1 + 1 > 2` **agent harness** designed as a practical production companion for creative pipelines: as foundation models grow more capable, a disciplined harness becomes even more valuable — turning raw reasoning into reliable, inspectable actions inside stateful DCC applications.
 
-- **Multi-DCC Co-Production & Studio-Scale Deployment**: Orchestrate multiple creative apps in one unified pipeline with shared discovery, permission gates, and centralized gateway monitoring — built for large studio rollouts.
-- **Native DCC-Friendly CUA**: Built-in Computer Use Agent (`dcc-cua`) tailored for 3D viewports, node graphs, and complex DCC UIs, working hand-in-hand with typed APIs.
+- **Open Compatibility with Vendor & Internal MCPs**: Works seamlessly alongside vendor-native MCP servers as well as internal studio MCPs and proprietary pipeline frameworks, unifying Maya, Blender, Houdini, Unreal Engine, and custom tools under one control plane.
+- **Multi-DCC Co-Production & Studio-Scale Deployment**: Orchestrate multiple creative applications together with shared discovery, permission gates, and centralized gateway monitoring built for large studio rollouts.
+- **Native DCC-Friendly CUA**: Built-in Computer Use Agent (`dcc-cua`) tailored for 3D viewports, node graphs, and complex DCC UIs, complementing typed APIs.
 - **Extensible Skill Marketplace**: Discover, share, and deploy reusable production Skills across modeling, lookdev, rigging, asset pipelines, and game delivery.
 
 ## Agent entry points

@@ -27,10 +27,11 @@
 
 # DCC MCP
 
-**El compañero (Buddy) de producción para software creativo — basado en MCP, diseñado para ir más allá.**
+**El harness de producción para software creativo — basado en MCP, diseñado para potenciarse con modelos más capaces.**
 
-DCC-MCP no sustituye a MCP; es una arquitectura `1 + 1 > 2`. Sobre la base del Model Context Protocol, su diseño va más allá para actuar como un **compañero (Soft DCC Buddy) y socio de producción** que permite a los agentes de IA operar Maya, Blender, Houdini, Unreal Engine y herramientas de estudio de forma conjunta.
+DCC-MCP no sustituye a MCP; es un **agent harness `1 + 1 > 2`** práctico para producción real. Cuanto más avanzan los modelos fundacionales, más valioso resulta un harness disciplinado que convierte su razonamiento en acciones seguras y verificables dentro de aplicaciones DCC con estado.
 
+- **Compatibilidad abierta con MCP de fabricantes y estudios**: convive sin fricciones con servidores MCP oficiales de fabricantes y con marcos MCP internos de grandes estudios para unificar Maya, Blender, Houdini, Unreal Engine y herramientas propias.
 - **Coproducción multi-DCC y despliegue en estudios**: descubrimiento unificado, control de permisos y monitoreo centralizado para grandes estudios.
 - **CUA nativo amigable con DCC**: Computer Use Agent (`dcc-cua`) adaptado a visores 3D, grafos de nodos e interfaces DCC complejas, complementando las APIs tipadas.
 - **Marketplace de Skills extensible**: Skills reutilizables para modelado, lookdev, rigging, pipelines de assets y publicación de juegos.

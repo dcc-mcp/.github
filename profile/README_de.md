@@ -27,12 +27,13 @@
 
 # DCC MCP
 
-**Der Produktions-Buddy für Kreativsoftware — auf MCP aufgebaut, weit darüber hinausgedacht.**
+**Der produktive Agent-Harness für Kreativsoftware — auf MCP aufgebaut, stärker mit jeder Modellgeneration.**
 
-DCC-MCP ersetzt MCP nicht, sondern schafft eine `1 + 1 > 2`-Architektur: Auf Basis des Model Context Protocol geht das Design weiter und wirkt als **Soft-DCC-Buddy und Produktionspartner**, mit dem KI-Agenten Maya, Blender, Houdini, Unreal Engine und Studio-Tools gemeinsam steuern.
+DCC-MCP ersetzt MCP nicht, sondern liefert einen pragmatischen `1 + 1 > 2` **Agent-Harness für reale Produktions-Pipelines**. Je leistungsfähiger die Basismodelle werden, desto wertvoller wird ein präziser Harness: Er übersetzt Modellintelligenz in sichere, überprüfbare Aktionen innerhalb zustandsbehafteter DCC-Tools.
 
+- **Offene Kompatibilität mit Hersteller- & Studio-MCPs**: Harmoniert nahtlos mit herstellereigenen MCP-Servern ebenso wie mit internen Studio-MCPs und proprietären Pipeline-Frameworks für Maya, Blender, Houdini, Unreal Engine und eigene Tools.
 - **Multi-DCC-Koproduktion & Studio-Deployment**: Einheitliche Erkennung, Berechtigungs-Gates und zentrales Gateway-Monitoring für große Studio-Rollouts.
-- **Nativer DCC-freundlicher CUA**: Integrierter Computer Use Agent (`dcc-cua`) für 3D-Viewports, Node-Graphen und komplexe DCC-Oberflächen – perfekt abgestimmt auf typisierte APIs.
+- **Nativer DCC-freundlicher CUA**: Integrierter Computer Use Agent (`dcc-cua`) für 3D-Viewports, Node-Graphen und komplexe DCC-Oberflächen – abgestimmt auf typisierte APIs.
 - **Erweiterbarer Skill-Marketplace**: Wiederverwendbare Skills für Modeling, Lookdev, Rigging, Asset-Pipelines und Game-Delivery.
 
 ## Agent-Einstiegspunkte
