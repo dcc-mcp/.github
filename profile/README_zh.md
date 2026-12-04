@@ -31,6 +31,14 @@ Agent 可以按照任务调用这些工具，并检查执行结果。
 权限检查和运行状态监控。
 DCC-MCP 提供这些连接能力，你可以选择适合自己的 Agent。
 
+<p align="center">
+  <a href="https://github.com/dcc-mcp/dcc-buddy">
+    <img src="./dcc-mcp-voxy-banner.gif" alt="Voxy 观察 Blender、Houdini 和 Unreal Engine，把任务分派给 Rig、Param 和 Lookdev 专员，并逐项校验结果">
+  </a>
+</p>
+
+<p align="center"><sub><a href="https://github.com/dcc-mcp/dcc-buddy">DCC-Buddy</a> 的 Voxy 会实时展示 Agent 的每一步：观察、规划、执行、校验。</sub></p>
+
 ## Agent 入口
 
 Skill 是供 Agent 使用的任务指南。操作已接入的应用，从 `dcc-mcp` 开始；开发适配器

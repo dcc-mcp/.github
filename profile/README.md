@@ -32,6 +32,14 @@ tools, production systems, asset services, profilers, and custom studio software
 They share application discovery, tool calls, permission checks, and monitoring.
 DCC-MCP provides the connections; you choose the agent.
 
+<p align="center">
+  <a href="https://github.com/dcc-mcp/dcc-buddy">
+    <img src="./dcc-mcp-voxy-banner.gif" alt="Voxy observes Blender, Houdini and Unreal Engine, hands tasks to Rig, Param and Lookdev specialists, and verifies each result">
+  </a>
+</p>
+
+<p align="center"><sub>Voxy from <a href="https://github.com/dcc-mcp/dcc-buddy">DCC-Buddy</a> shows each agent step as it runs: observe, plan, act and verify.</sub></p>
+
 ## Agent entry points
 
 A Skill is a task guide for agents. Start with `dcc-mcp` to operate an integrated
