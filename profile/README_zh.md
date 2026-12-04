@@ -27,12 +27,13 @@
 
 # DCC MCP
 
-**创意软件的“生产伙伴（Buddy）”——基于 MCP，却不止于 MCP。**
+**面向创意软件的生产级 Agent Harness —— 基于 MCP，随大模型进化而愈发强大。**
 
-DCC-MCP 并不是为了替代 MCP，而是一个 `1 + 1 > 2` 的工程方案：它以 Model Context Protocol 为底座，但在设计上已超越传统协议，更像是连接各类创意软件（Soft DCC）的 **Buddy 与生产伙伴**，让 AI Agent 能够真正理解并协同操控你的制作管线。
+DCC-MCP 并不是为了替代 MCP，而是一套 `1 + 1 > 2` 的 **Agent 工程底座（Harness）与实战协作者**。大模型能力越强，这套 Harness 就越顺手、越有价值——在模型真正接管一切之前，它通过严格的边界约束、状态回读与验证闭环，让强模型稳定驾驭复杂、有状态的 DCC 制作管线。
 
-- **多软件联合生产，助力大型 Studio 部署**：通过统一的应用发现、权限门控与网关监控，让 Agent 协同调度 Maya、Blender、Houdini、Unreal Engine 等工具，轻松支撑大型工作室规模化落地。
-- **原生对 DCC 友好的 CUA**：内置面向三维视口、节点图与复杂创意软件界面的 Computer Use Agent（`dcc-cua`），与底层类型化 API 互补协同。
+- **兼容厂商原生 MCP 与企业内部框架**：与软件厂商官方 MCP 以及大型工作室、团队内部自研的 MCP 或管线框架无缝兼容，将 Maya、Blender、Houdini、Unreal Engine 与自研工具纳入同一控制平面协同调度。
+- **多软件联合生产，助力大型 Studio 部署**：通过统一的应用发现、权限门控与网关监控，支撑跨软件联合制作与大型工作室规模化落地。
+- **原生对 DCC 友好的 CUA**：内置面向三维视口、节点图与复杂 DCC 界面的 Computer Use Agent（`dcc-cua`），与类型化 API 互补协同。
 - **可扩展的技能市场（Marketplace）**：提供覆盖建模、材质灯光、绑定、资产管线与游戏交付的可复用 Skill，开箱即用并支持团队持续扩展。
 
 ## Agent 入口
