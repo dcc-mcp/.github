@@ -31,6 +31,16 @@ Agent 可以按照任务调用这些工具，并检查执行结果。
 权限检查和运行状态监控。
 DCC-MCP 提供这些连接能力，你可以选择适合自己的 Agent。
 
+## 生态核心概念：DCC-MCP、DCC-CUA 与 DCC Buddy
+
+`dcc-mcp` 组织由三个职责清晰、可独立维护和部署的核心层协同组成：
+
+| 核心层 | 对应仓库 | 定位与职责 |
+| --- | --- | --- |
+| **DCC-MCP** | [`dcc-mcp-core`](https://github.com/dcc-mcp/dcc-mcp-core)、[`dcc-mcp-cli`](https://github.com/dcc-mcp/dcc-mcp-cli)、各适配器与 Skills | 面向创作软件的开放协议、本地/远程网关、`dccmcp` 命令行与类型化工具运行时，将 AI Agent 安全接入 Maya、Blender、Houdini、Unreal、Unity、Godot、3ds Max、Photoshop 及工作室自研工具。 |
+| **DCC-CUA** | [`dcc-cua`](https://github.com/dcc-mcp/dcc-cua) | 限定作用域的桌面与 DCC 界面自动化引擎（精确 PID/HWND 绑定、无障碍树与画面快照、受控输入），用于尚未提供类型化工具的软件界面操作，以及浏览器和非 DCC 桌面应用。 |
+| **DCC Buddy** | [`dcc-buddy`](https://github.com/dcc-mcp/dcc-buddy)（状态伴侣后台）与 [`dcc-mcp-desktop`](https://github.com/dcc-mcp/dcc-mcp-desktop)（桌面客户端） | **`dcc-buddy`** 是独立维护的轻量级通用状态桥接器与 Voxy 视觉伴侣后台服务，统一接收来自 DCC-MCP、DCC-CUA 和各适配器的实时状态与交互事件；**`dcc-mcp-desktop`**（对外显示名为 **DCC Buddy**）是面向美术师和团队的跨平台桌面端，整合网关控制面、托盘快捷面板与伴侣状态视图。 |
+
 ## Agent 入口
 
 Skill 是供 Agent 使用的任务指南。操作已接入的应用，从 `dcc-mcp` 开始；开发适配器

@@ -32,6 +32,17 @@ tools, production systems, asset services, profilers, and custom studio software
 They share application discovery, tool calls, permission checks, and monitoring.
 DCC-MCP provides the connections; you choose the agent.
 
+## Ecosystem building blocks: DCC-MCP, DCC-CUA, and DCC Buddy
+
+The `dcc-mcp` organization maintains three complementary layers that work together
+while staying independently versioned and deployable:
+
+| Layer | Repository | What it is |
+| --- | --- | --- |
+| **DCC-MCP** | [`dcc-mcp-core`](https://github.com/dcc-mcp/dcc-mcp-core), [`dcc-mcp-cli`](https://github.com/dcc-mcp/dcc-mcp-cli), adapters & Skills | The open protocol, local/remote gateway, `dccmcp` CLI, and typed-tool runtime connecting AI agents to creative apps (Maya, Blender, Houdini, Unreal, Unity, Godot, 3ds Max, Photoshop, and studio tools). |
+| **DCC-CUA** | [`dcc-cua`](https://github.com/dcc-mcp/dcc-cua) | The scoped desktop and DCC UI-automation engine (exact PID/HWND binding, accessibility and pixel snapshots, guarded input) used when an operation is not exposed as a typed tool, or when driving browsers and non-DCC apps. |
+| **DCC Buddy** | [`dcc-buddy`](https://github.com/dcc-mcp/dcc-buddy) (daemon) & [`dcc-mcp-desktop`](https://github.com/dcc-mcp/dcc-mcp-desktop) (desktop app) | **`dcc-buddy`** is a lightweight, standalone status-bridge daemon and Voxy visual companion that receives live session, status, and interaction events from DCC-MCP, DCC-CUA, and adapters. **`dcc-mcp-desktop`** (displayed externally as **DCC Buddy**) is the cross-platform desktop app for artists and teams, hosting the gateway control plane, tray quick panel, and companion view. |
+
 ## Agent entry points
 
 A Skill is a task guide for agents. Start with `dcc-mcp` to operate an integrated
