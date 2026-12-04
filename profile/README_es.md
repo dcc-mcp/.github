@@ -35,6 +35,7 @@ DCC-MCP no sustituye a MCP; es un **agent harness `1 + 1 > 2`** práctico para p
 - **Coproducción multi-DCC y despliegue en estudios**: descubrimiento unificado, control de permisos y monitoreo centralizado para grandes estudios.
 - **CUA nativo amigable con DCC**: Computer Use Agent (`dcc-cua`) adaptado a visores 3D, grafos de nodos e interfaces DCC complejas, complementando las APIs tipadas.
 - **Marketplace de Skills extensible**: Skills reutilizables para modelado, lookdev, rigging, pipelines de assets y publicación de juegos.
+- **Enfoque Skill-First para Artistas y TAs (`Estandarizar → Canalizar → Convertir en Herramienta`)**: la mayoría de artistas y Technical Artists solo necesitan escribir **Skills** adaptados a su flujo específico, sin montar infraestructura desde cero. Al **estandarizar primero, estructurar el pipeline después y convertirlo en herramientas al final**, los agentes de IA pueden operar con total fiabilidad.
 
 ## Puntos de entrada para Agent
 

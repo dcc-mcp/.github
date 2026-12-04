@@ -35,6 +35,7 @@ DCC-MCP ersetzt MCP nicht, sondern liefert einen pragmatischen `1 + 1 > 2` **Age
 - **Multi-DCC-Koproduktion & Studio-Deployment**: Einheitliche Erkennung, Berechtigungs-Gates und zentrales Gateway-Monitoring für große Studio-Rollouts.
 - **Nativer DCC-freundlicher CUA**: Integrierter Computer Use Agent (`dcc-cua`) für 3D-Viewports, Node-Graphen und komplexe DCC-Oberflächen – abgestimmt auf typisierte APIs.
 - **Erweiterbarer Skill-Marketplace**: Wiederverwendbare Skills für Modeling, Lookdev, Rigging, Asset-Pipelines und Game-Delivery.
+- **Skill-First für Artists & TAs (`Standardisieren → Pipelinen → Toolifizieren`)**: Die meisten Artists und Technical Artists müssen keine Infrastruktur neu bauen – sie schreiben einfach **Skills** für ihre eigene Fachlogik. Erst wenn Abläufe **zuerst standardisiert, dann in Pipelines gegossen und schließlich als Tools verpackt** werden, können KI-Agenten Studio-Know-how zuverlässig nutzen.
 
 ## Agent-Einstiegspunkte
 

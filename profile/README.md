@@ -35,6 +35,7 @@ DCC-MCP is not here to replace MCP. It is a `1 + 1 > 2` **agent harness** design
 - **Multi-DCC Co-Production & Studio-Scale Deployment**: Orchestrate multiple creative applications together with shared discovery, permission gates, and centralized gateway monitoring built for large studio rollouts.
 - **Native DCC-Friendly CUA**: Built-in Computer Use Agent (`dcc-cua`) tailored for 3D viewports, node graphs, and complex DCC UIs, complementing typed APIs.
 - **Extensible Skill Marketplace**: Discover, share, and deploy reusable production Skills across modeling, lookdev, rigging, asset pipelines, and game delivery.
+- **Skill-First for Artists & TAs (`Standardize → Pipeline → Toolify`)**: Most artists and Technical Artists don't need to build MCP servers from scratch — just author **Skills** for your domain workflow. By standardizing conventions first, structuring the pipeline second, and packaging it into typed tools last, studio know-how becomes truly reliable for AI agents to call.
 
 ## Agent entry points
 
