@@ -27,9 +27,9 @@
 
 # DCC MCP
 
-**创意软件的生产级“躯干”与协作伙伴——基于 MCP，却不止于 MCP。**
+**创意软件的“生产伙伴（Buddy）”——基于 MCP，却不止于 MCP。**
 
-DCC-MCP 并不是为了替代 MCP，而是一个 `1 + 1 > 2` 的工程方案：它以 Model Context Protocol 为底座，但在设计上已超越传统协议，更像是连接各类创意软件（Soft DCC）的 **Body 与生产伙伴**，让 AI Agent 能够真正理解并协同操控你的制作管线。
+DCC-MCP 并不是为了替代 MCP，而是一个 `1 + 1 > 2` 的工程方案：它以 Model Context Protocol 为底座，但在设计上已超越传统协议，更像是连接各类创意软件（Soft DCC）的 **Buddy 与生产伙伴**，让 AI Agent 能够真正理解并协同操控你的制作管线。
 
 - **多软件联合生产，助力大型 Studio 部署**：通过统一的应用发现、权限门控与网关监控，让 Agent 协同调度 Maya、Blender、Houdini、Unreal Engine 等工具，轻松支撑大型工作室规模化落地。
 - **原生对 DCC 友好的 CUA**：内置面向三维视口、节点图与复杂创意软件界面的 Computer Use Agent（`dcc-cua`），与底层类型化 API 互补协同。

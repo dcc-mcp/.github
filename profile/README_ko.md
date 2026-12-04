@@ -27,9 +27,9 @@
 
 # DCC MCP
 
-**크리에이티브 소프트웨어를 위한 프로덕션 바디(Body)이자 파트너 — MCP 기반, 그 이상의 설계.**
+**크리에이티브 소프트웨어를 위한 프로덕션 버디(Buddy) — MCP 기반, 그 이상의 설계.**
 
-DCC-MCP는 MCP를 대체하기 위한 도구가 아닙니다. Model Context Protocol을 토대로 `1 + 1 > 2` 시너지를 내는 아키텍처로, 기존 프로토콜을 넘어 Maya, Blender, Houdini, Unreal Engine 등을 함께 다루는 **Soft DCC 바디 겸 프로덕션 파트너**입니다.
+DCC-MCP는 MCP를 대체하기 위한 도구가 아닙니다. Model Context Protocol을 토대로 `1 + 1 > 2` 시너지를 내는 아키텍처로, 기존 프로토콜을 넘어 Maya, Blender, Houdini, Unreal Engine 등을 함께 다루는 **Soft DCC 버디(Buddy) 겸 프로덕션 파트너**입니다.
 
 - **멀티 DCC 협업 및 대형 스튜디오 배포**: 통합된 앱 검색, 권한 제어, 게이트웨이 모니터링으로 여러 툴을 하나의 파이프라인에서 제어하여 대형 스튜디오 환경에 손쉽게 배포할 수 있습니다.
 - **DCC 친화적 네이티브 CUA**: 3D 뷰포트와 노드 그래프, 복잡한 DCC UI에 특화된 Computer Use Agent(`dcc-cua`)가 타입 기반 API와 함께 작동합니다.
@@ -264,7 +264,9 @@ dccmcp marketplace install <package_name> --dcc <dcc_name>
 | [`dcc-game-pv-capture`](https://github.com/dcc-mcp/dcc-pipeline-publish) | Plan and preserve exact-window gameplay shots for HyperFrames PV editing |
 
 <!-- markdownlint-disable MD013 -->
-[![DCC-MCP Skill Marketplace](https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/docs/assets/admin-ui/admin-marketplace.png)](https://dcc-mcp.github.io/marketplace)
+[![DCC-MCP Skill Marketplace](./admin-ui-marketplace.png)](https://dcc-mcp.github.io/marketplace)
+
+![DCC-MCP Gateway Command Center](./admin-ui-overview.png)
 <!-- markdownlint-enable MD013 -->
 
 ## Agent 도구 호출 검사
