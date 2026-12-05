@@ -3,19 +3,39 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+      time: "04:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 1
+    rebase-strategy: "disabled"
     groups:
-      github-actions-minor-patch:
+      github-actions:
+        patterns:
+          - "*"
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
 
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+      time: "04:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 1
+    rebase-strategy: "disabled"
     groups:
-      python-minor-patch:
+      python-dependencies:
+        patterns:
+          - "*"
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"

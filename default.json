@@ -1,9 +1,18 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Organization-wide Renovate preset for dcc-mcp repositories",
+  "description": "Organization-wide quota-safe Renovate preset for dcc-mcp repositories",
   "extends": [
     "config:recommended"
   ],
+  "timezone": "Asia/Shanghai",
+  "schedule": [
+    "* 3-5 1 * *"
+  ],
+  "prHourlyLimit": 1,
+  "prConcurrentLimit": 2,
+  "branchConcurrentLimit": 2,
+  "rebaseWhen": "conflicted",
+  "dependencyDashboard": true,
   "customManagers": [
     {
       "customType": "regex",
@@ -32,7 +41,39 @@
   ],
   "packageRules": [
     {
-      "description": "Group third-party Rust minor and patch updates",
+      "description": "Require manual Dependency Dashboard approval for third-party major upgrades so they never flood CI queues",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "excludePackageNames": [
+        "dcc-mcp-core",
+        "dcc-mcp-*",
+        "dcc-buddy*",
+        "dcc-cua*",
+        "ipckit",
+        "auroraview*",
+        "@auroraview/*",
+        "dcc-mcp/*",
+        "loonghao/*",
+        "try-auroraview/*"
+      ],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Prevent Renovate from altering intentional workflow Python/runner matrix pins (e.g. Python 3.7)",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "python",
+        "actions/python-versions",
+        "ubuntu",
+        "windows"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Group third-party Rust minor and patch updates monthly",
       "matchManagers": [
         "cargo"
       ],
@@ -41,11 +82,10 @@
         "minor",
         "patch"
       ],
-      "automerge": true,
-      "automergeType": "pr"
+      "automerge": false
     },
     {
-      "description": "Group third-party Python minor and patch updates",
+      "description": "Group third-party Python minor and patch updates monthly",
       "matchManagers": [
         "pep621",
         "pip_requirements"
@@ -55,11 +95,10 @@
         "minor",
         "patch"
       ],
-      "automerge": true,
-      "automergeType": "pr"
+      "automerge": false
     },
     {
-      "description": "Group third-party npm minor and patch updates",
+      "description": "Group third-party npm minor and patch updates monthly",
       "matchManagers": [
         "npm"
       ],
@@ -68,24 +107,23 @@
         "minor",
         "patch"
       ],
-      "automerge": true,
-      "automergeType": "pr"
+      "automerge": false
     },
     {
-      "description": "Group GitHub Actions minor and patch updates",
+      "description": "Group GitHub Actions minor, patch, and digest updates monthly",
       "matchManagers": [
         "github-actions"
       ],
       "groupName": "github actions",
       "matchUpdateTypes": [
         "minor",
-        "patch"
+        "patch",
+        "digest"
       ],
-      "automerge": true,
-      "automergeType": "pr"
+      "automerge": false
     },
     {
-      "description": "Group pre-commit hook minor and patch updates",
+      "description": "Group pre-commit hook minor and patch updates monthly",
       "matchManagers": [
         "pre-commit"
       ],
@@ -94,11 +132,10 @@
         "minor",
         "patch"
       ],
-      "automerge": true,
-      "automergeType": "pr"
+      "automerge": false
     },
     {
-      "description": "Prioritize dcc-mcp, dcc-buddy, dcc-cua, ipckit, and AuroraView ecosystem packages with immediate dedicated PRs",
+      "description": "Consolidate internal dcc-mcp, dcc-buddy, dcc-cua, ipckit, and AuroraView updates into a single off-peak PR with a 2-hour stabilization window",
       "matchPackageNames": [
         "dcc-mcp-core",
         "dcc-mcp-*",
@@ -109,12 +146,14 @@
         "@auroraview/*",
         "dcc-mcp/*",
         "loonghao/ipckit",
+        "loonghao/cua",
         "try-auroraview/*"
       ],
       "groupName": "dcc-mcp ecosystem",
       "schedule": [
-        "at any time"
+        "* 2-5 * * 0,3"
       ],
+      "minimumReleaseAge": "2 hours",
       "prPriority": 10,
       "automerge": false
     }
