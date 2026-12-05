@@ -2,34 +2,6 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Renovate configuration for dcc-mcp/.github",
   "extends": [
-    "config:recommended"
-  ],
-  "packageRules": [
-    {
-      "description": "Group Python dependency minor and patch updates",
-      "matchManagers": [
-        "pip_requirements"
-      ],
-      "groupName": "python dependencies",
-      "matchUpdateTypes": [
-        "minor",
-        "patch"
-      ],
-      "automerge": true,
-      "automergeType": "pr"
-    },
-    {
-      "description": "Group GitHub Actions minor and patch updates",
-      "matchManagers": [
-        "github-actions"
-      ],
-      "groupName": "github actions",
-      "matchUpdateTypes": [
-        "minor",
-        "patch"
-      ],
-      "automerge": true,
-      "automergeType": "pr"
-    }
+    "github>dcc-mcp/.github"
   ]
 }
