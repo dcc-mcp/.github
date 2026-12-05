@@ -1,0 +1,7 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Explicit path alias for the dcc-mcp organization Renovate preset",
+  "extends": [
+    "github>dcc-mcp/.github"
+  ]
+}

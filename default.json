@@ -1,0 +1,122 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Organization-wide Renovate preset for dcc-mcp repositories",
+  "extends": [
+    "config:recommended"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track GitHub release tags pinned in config/sidecars.json",
+      "managerFilePatterns": [
+        "config/sidecars.json",
+        "**/sidecars.json"
+      ],
+      "matchStrings": [
+        "\"repository\":\\s*\"(?<depName>[^\"]+)\"[\\s\\S]*?\"releaseTag\":\\s*\"(?<currentValue>v?[^\"]+)\""
+      ],
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "description": "Track git tag pins for dcc-mcp and loonghao repositories in Cargo.toml",
+      "managerFilePatterns": [
+        "Cargo.toml",
+        "**/Cargo.toml"
+      ],
+      "matchStrings": [
+        "git\\s*=\\s*\"https://github\\.com/(?<depName>dcc-mcp/[^.\"]+|loonghao/[^.\"]+)(?:\\.git)?\",\\s*tag\\s*=\\s*\"(?<currentValue>v?[^\"]+)\""
+      ],
+      "datasourceTemplate": "github-tags"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Group third-party Rust minor and patch updates",
+      "matchManagers": [
+        "cargo"
+      ],
+      "groupName": "rust dependencies",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "Group third-party Python minor and patch updates",
+      "matchManagers": [
+        "pep621",
+        "pip_requirements"
+      ],
+      "groupName": "python dependencies",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "Group third-party npm minor and patch updates",
+      "matchManagers": [
+        "npm"
+      ],
+      "groupName": "npm dependencies",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "Group GitHub Actions minor and patch updates",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "github actions",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "Group pre-commit hook minor and patch updates",
+      "matchManagers": [
+        "pre-commit"
+      ],
+      "groupName": "pre-commit hooks",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "Prioritize dcc-mcp, dcc-buddy, dcc-cua, ipckit, and AuroraView ecosystem packages with immediate dedicated PRs",
+      "matchPackageNames": [
+        "dcc-mcp-core",
+        "dcc-mcp-*",
+        "dcc-buddy*",
+        "dcc-cua*",
+        "ipckit",
+        "auroraview*",
+        "@auroraview/*",
+        "dcc-mcp/*",
+        "loonghao/ipckit",
+        "try-auroraview/*"
+      ],
+      "groupName": "dcc-mcp ecosystem",
+      "schedule": [
+        "at any time"
+      ],
+      "prPriority": 10,
+      "automerge": false
+    }
+  ]
+}
