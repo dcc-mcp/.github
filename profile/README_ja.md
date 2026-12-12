@@ -8,7 +8,17 @@
     </picture>
   </a>
   <a href="https://github.com/dcc-mcp/dcc-buddy">
-    <img src="./voxy-keyframe.webp" alt="Agent Buddy で Voxy に会う — アニメーションカーブのキーフレームを一緒に調整する Voxy の Classic と Fold" width="408" align="middle">
+    <img src="./studio.webp" alt="折り鶴の工房にいる小L、小X、小C" width="408" align="middle">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/dcc-mcp/dcc-buddy">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./dcc-buddy-dark.svg">
+      <img src="./dcc-buddy-light.svg" width="252" alt="DCC Buddy">
+    </picture>
+    <br>3人の仲間を紹介
   </a>
 </p>
 
