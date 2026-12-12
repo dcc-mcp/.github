@@ -8,7 +8,17 @@
     </picture>
   </a>
   <a href="https://github.com/dcc-mcp/dcc-buddy">
-    <img src="./voxy-keyframe.webp" alt="Conoce a Voxy en Agent Buddy — Classic y Fold de Voxy ajustan un fotograma clave en una curva de animación" width="408" align="middle">
+    <img src="./studio.webp" alt="Xiao L, Xiao X y Xiao C en el taller de la grulla de papel" width="408" align="middle">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/dcc-mcp/dcc-buddy">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./dcc-buddy-dark.svg">
+      <img src="./dcc-buddy-light.svg" width="252" alt="DCC Buddy">
+    </picture>
+    <br>Conoce al equipo
   </a>
 </p>
 

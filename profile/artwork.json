@@ -1,0 +1,34 @@
+{
+  "repository": "dcc-mcp/artwork",
+  "version": "0.2.0-rc.1",
+  "status": "candidate",
+  "usage": "Organization README and nine profile editions. Family signature, companion link and studio illustration.",
+  "files": [
+    {
+      "file": "profile/dcc-buddy-light.svg",
+      "source": "studio/brand/buddy/lockup-light.svg",
+      "sha256": "c7109a79396b1a8d65cab7b51c8e19ad40cca4fdc1624cbfb9aa9f5b91f64cd5"
+    },
+    {
+      "file": "profile/dcc-buddy-dark.svg",
+      "source": "studio/brand/buddy/lockup-dark.svg",
+      "sha256": "86cc1d220c0f1f1cbc4b360b56e0cc9ac4d49da9e868864b4561493d3a6e43b1"
+    },
+    {
+      "file": "profile/studio.webp",
+      "source": "studio/art/introC.webp",
+      "sha256": "ea2943d28fcb4c9424ca9455a612a4ddb8074c243ab27028f7a7838210ee3364"
+    },
+    {
+      "file": "profile/dcc-mcp-wordmark-light.svg",
+      "source": "studio/brand/family/dcc-mcp-wordmark-light.svg",
+      "sha256": "2723442c48e3275de73e3fcbfd59103cc1592cddebe963fe47af4d95b0ea7fd1"
+    },
+    {
+      "file": "profile/dcc-mcp-wordmark-dark.svg",
+      "source": "studio/brand/family/dcc-mcp-wordmark-dark.svg",
+      "sha256": "d21dd3e0d2a85cd50b347a368309bffb54909a38f5a6fe6b83d1979cc473bea1"
+    }
+  ],
+  "revision": "93d5f7b55ddb6877c1e3857d3e64252e6b17d667"
+}

@@ -8,7 +8,17 @@
     </picture>
   </a>
   <a href="https://github.com/dcc-mcp/dcc-buddy">
-    <img src="./voxy-keyframe.webp" alt="Agent Buddy에서 Voxy 만나기 — 애니메이션 곡선의 키프레임을 함께 조정하는 Voxy의 Classic과 Fold" width="408" align="middle">
+    <img src="./studio.webp" alt="종이학 작업실의 샤오 L, 샤오 X, 샤오 C" width="408" align="middle">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/dcc-mcp/dcc-buddy">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./dcc-buddy-dark.svg">
+      <img src="./dcc-buddy-light.svg" width="252" alt="DCC Buddy">
+    </picture>
+    <br>세 친구 만나기
   </a>
 </p>
 

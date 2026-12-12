@@ -8,7 +8,17 @@
     </picture>
   </a>
   <a href="https://github.com/dcc-mcp/dcc-buddy">
-    <img src="./voxy-keyframe.webp" alt="在 Agent Buddy 认识 Voxy — Voxy 方糖和折角团一起调整动画曲线上的关键帧" width="408" align="middle">
+    <img src="./studio.webp" alt="小L、小X和小C在纸鹤工作室" width="408" align="middle">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/dcc-mcp/dcc-buddy">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./dcc-buddy-dark.svg">
+      <img src="./dcc-buddy-light.svg" width="252" alt="DCC Buddy">
+    </picture>
+    <br>认识三位搭档
   </a>
 </p>
 
