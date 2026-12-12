@@ -17,7 +17,9 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 FIXTURE = ROOT / "tests" / "fixtures" / "profile_contract.json"
-FIXTURE_SHA256 = "2749758168cbeafcdca4403b3ad86e6f842a0569b1a671bea6a6ed1f85737cdd"
+# 130f12b added seven translations to the original English and Chinese contract.
+# Keep the reviewed LF digest independent of the checker and its input.
+FIXTURE_SHA256 = "2eca098980fa902e6745dcf6b5aca79414bb1d56e2f04cae664d411117048b59"
 
 
 def canonical_lf(data: bytes) -> bytes:
@@ -175,8 +177,14 @@ class ProfileContractMutationTests(unittest.TestCase):
         self.assert_checker_rejects()
 
     def test_unchecked_extra_profile_is_rejected(self) -> None:
+        shutil.copy2(self.profile("README.md"), self.profile("README_extra.md"))
+        self.assert_checker_rejects_cleanly("profile inventory mismatch")
+
+    def test_english_copy_cannot_replace_a_localized_profile(self) -> None:
         shutil.copy2(self.profile("README.md"), self.profile("README_es.md"))
-        self.assert_checker_rejects()
+        self.assert_checker_rejects_cleanly(
+            "README_es.md: expected exactly one visible H2 'Puntos de entrada para Agent'"
+        )
 
     def test_coordinated_production_query_constant_change_is_rejected(self) -> None:
         self.replace(self.profile("README.md"), "Godot MCP", "Godot connector")
@@ -199,6 +207,11 @@ class ProfileContractMutationTests(unittest.TestCase):
             FIXTURE_SHA256, hashlib.sha256(canonical_lf(crlf_bytes)).hexdigest()
         )
         contract = json.loads(fixture_bytes)
+        translations = ("zh", "ja", "ko", "de", "fr", "es", "pt", "ru")
+        self.assertEqual(
+            {"README.md"} | {f"README_{lang}.md" for lang in translations},
+            set(contract["profiles"]),
+        )
         self.assertIn("Godot MCP", contract["visible_query_terms"])
         self.assertEqual(
             [

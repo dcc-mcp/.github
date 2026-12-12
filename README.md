@@ -1,3 +1,12 @@
+<p align="center">
+  <a href="profile/README.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="profile/dcc-mcp-wordmark-dark.svg">
+      <img src="profile/dcc-mcp-wordmark-light.svg" alt="DCC-MCP" width="252" align="middle">
+    </picture>
+  </a>
+</p>
+
 # .github
 
 Organization-level defaults and shared automation for the [dcc-mcp](https://github.com/dcc-mcp) organization.

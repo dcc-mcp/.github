@@ -1,7 +1,15 @@
 <!-- markdownlint-disable MD013 MD033 MD041 -->
 
 <p align="center">
-  <a href="https://github.com/dcc-mcp/dcc-buddy"><img src="./dcc-mcp-voxy-banner.gif" alt="Voxy 观察 Blender、Houdini 和 Unreal Engine，把任务分派给 Rig、Param 和 Lookdev 专员，并逐项校验结果"></a>
+  <a href="https://dcc-mcp.github.io/zh/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./dcc-mcp-wordmark-dark.svg">
+      <img src="./dcc-mcp-wordmark-light.svg" alt="DCC-MCP" width="252" align="middle">
+    </picture>
+  </a>
+  <a href="https://github.com/dcc-mcp/dcc-buddy">
+    <img src="./voxy-keyframe.webp" alt="在 Agent Buddy 认识 Voxy — Voxy 方糖和折角团一起调整动画曲线上的关键帧" width="408" align="middle">
+  </a>
 </p>
 
 <p align="center">
