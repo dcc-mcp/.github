@@ -1,7 +1,15 @@
 <!-- markdownlint-disable MD013 MD033 MD041 -->
 
 <p align="center">
-  <a href="https://github.com/dcc-mcp/dcc-buddy"><img src="./dcc-mcp-voxy-banner.gif" alt="Voxy observes Blender, Houdini and Unreal Engine, hands tasks to Rig, Param and Lookdev specialists, and verifies each result"></a>
+  <a href="https://dcc-mcp.github.io/es/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./dcc-mcp-wordmark-dark.svg">
+      <img src="./dcc-mcp-wordmark-light.svg" alt="DCC-MCP" width="252" align="middle">
+    </picture>
+  </a>
+  <a href="https://github.com/dcc-mcp/dcc-buddy">
+    <img src="./voxy-keyframe.webp" alt="Conoce a Voxy en Agent Buddy — Classic y Fold de Voxy ajustan un fotograma clave en una curva de animación" width="408" align="middle">
+  </a>
 </p>
 
 <p align="center">
