@@ -7,13 +7,13 @@
       <img src="./dcc-mcp-wordmark-light.svg" alt="DCC-MCP" width="252" align="middle">
     </picture>
   </a>
-  <a href="https://github.com/dcc-mcp/dcc-buddy">
+  <a href="https://github.com/dcc-mcp/agent-buddy">
     <img src="./studio.webp" alt="종이학 작업실의 샤오 L, 샤오 X, 샤오 C" width="408" align="middle">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/dcc-mcp/dcc-buddy">
+  <a href="https://github.com/dcc-mcp/dcc-mcp-desktop">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./dcc-buddy-dark.svg">
       <img src="./dcc-buddy-light.svg" width="252" alt="DCC Buddy">
@@ -40,7 +40,8 @@
   <a href="https://dcc-mcp.github.io/showcase">Showcase</a> ·
   <a href="https://dcc-mcp.github.io/agents">For Agents</a> ·
   <a href="https://dcc-mcp.github.io/cloud-agents">Cloud Agents</a> ·
-  <a href="https://dcc-mcp.github.io/ecosystem">Ecosystem</a>
+  <a href="https://dcc-mcp.github.io/ecosystem">Ecosystem</a> ·
+  <a href="https://dcc-mcp.github.io/llms.txt">llms.txt</a>
 </p>
 
 # DCC MCP

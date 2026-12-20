@@ -7,13 +7,13 @@
       <img src="./dcc-mcp-wordmark-light.svg" alt="DCC-MCP" width="252" align="middle">
     </picture>
   </a>
-  <a href="https://github.com/dcc-mcp/dcc-buddy">
+  <a href="https://github.com/dcc-mcp/agent-buddy">
     <img src="./studio.webp" alt="Xiao L, Xiao X and Xiao C in the paper crane studio" width="408" align="middle">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/dcc-mcp/dcc-buddy">
+  <a href="https://github.com/dcc-mcp/dcc-mcp-desktop">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./dcc-buddy-dark.svg">
       <img src="./dcc-buddy-light.svg" width="252" alt="DCC Buddy">
@@ -40,7 +40,8 @@
   <a href="https://dcc-mcp.github.io/showcase">Showcase</a> ·
   <a href="https://dcc-mcp.github.io/agents">For Agents</a> ·
   <a href="https://dcc-mcp.github.io/cloud-agents">Cloud Agents</a> ·
-  <a href="https://dcc-mcp.github.io/ecosystem">Ecosystem</a>
+  <a href="https://dcc-mcp.github.io/ecosystem">Ecosystem</a> ·
+  <a href="https://dcc-mcp.github.io/llms.txt">llms.txt</a>
 </p>
 
 # DCC MCP
@@ -64,7 +65,7 @@ while staying independently versioned and deployable:
 | --- | --- | --- |
 | **DCC-MCP** | [`dcc-mcp-core`](https://github.com/dcc-mcp/dcc-mcp-core), [`dcc-mcp-cli`](https://github.com/dcc-mcp/dcc-mcp-cli), adapters & Skills | The open protocol, local/remote gateway, `dccmcp` CLI, and typed-tool runtime connecting AI agents to creative apps (Maya, Blender, Houdini, Unreal, Unity, Godot, 3ds Max, Photoshop, and studio tools). |
 | **DCC-CUA** | [`dcc-cua`](https://github.com/dcc-mcp/dcc-cua) | The scoped desktop and DCC UI-automation engine (exact PID/HWND binding, accessibility and pixel snapshots, guarded input) used when an operation is not exposed as a typed tool, or when driving browsers and non-DCC apps. |
-| **DCC Buddy** | [`dcc-buddy`](https://github.com/dcc-mcp/dcc-buddy) (daemon) & [`dcc-mcp-desktop`](https://github.com/dcc-mcp/dcc-mcp-desktop) (desktop app) | **`dcc-buddy`** is a lightweight, standalone status-bridge daemon and Voxy visual companion that receives live session, status, and interaction events from DCC-MCP, DCC-CUA, and adapters. **`dcc-mcp-desktop`** (displayed externally as **DCC Buddy**) is the cross-platform desktop app for artists and teams, hosting the gateway control plane, tray quick panel, and companion view. |
+| **DCC Buddy** | [`agent-buddy`](https://github.com/dcc-mcp/agent-buddy) (daemon) & [`dcc-mcp-desktop`](https://github.com/dcc-mcp/dcc-mcp-desktop) (desktop app) | **`agent-buddy`** is a lightweight, standalone status-bridge daemon and Voxy visual companion that receives live session, status, and interaction events from DCC-MCP, DCC-CUA, and adapters. **`dcc-mcp-desktop`** (displayed externally as **DCC Buddy**) is the cross-platform desktop app for artists and teams, hosting the gateway control plane, tray quick panel, and companion view. |
 
 ## Agent entry points
 

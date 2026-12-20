@@ -7,13 +7,13 @@
       <img src="./dcc-mcp-wordmark-light.svg" alt="DCC-MCP" width="252" align="middle">
     </picture>
   </a>
-  <a href="https://github.com/dcc-mcp/dcc-buddy">
+  <a href="https://github.com/dcc-mcp/agent-buddy">
     <img src="./studio.webp" alt="小L、小X和小C在纸鹤工作室" width="408" align="middle">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/dcc-mcp/dcc-buddy">
+  <a href="https://github.com/dcc-mcp/dcc-mcp-desktop">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./dcc-buddy-dark.svg">
       <img src="./dcc-buddy-light.svg" width="252" alt="DCC Buddy">
@@ -40,7 +40,8 @@
   <a href="https://dcc-mcp.github.io/zh/showcase">案例画廊</a> ·
   <a href="https://dcc-mcp.github.io/zh/agents">Agent 使用指南</a> ·
   <a href="https://dcc-mcp.github.io/zh/cloud-agents">云 Agent 工作流</a> ·
-  <a href="https://dcc-mcp.github.io/zh/ecosystem">生态目录</a>
+  <a href="https://dcc-mcp.github.io/zh/ecosystem">生态目录</a> ·
+  <a href="https://dcc-mcp.github.io/llms.txt">llms.txt</a>
 </p>
 
 # DCC MCP
@@ -63,7 +64,7 @@ DCC-MCP 并不是为了替代 MCP，而是一套 `1 + 1 > 2` 的 **Agent 工程�
 | --- | --- | --- |
 | **DCC-MCP** | [`dcc-mcp-core`](https://github.com/dcc-mcp/dcc-mcp-core)、[`dcc-mcp-cli`](https://github.com/dcc-mcp/dcc-mcp-cli)、各适配器与 Skills | 面向创作软件的开放协议、本地/远程网关、`dccmcp` 命令行与类型化工具运行时，将 AI Agent 安全接入 Maya、Blender、Houdini、Unreal、Unity、Godot、3ds Max、Photoshop 及工作室自研工具。 |
 | **DCC-CUA** | [`dcc-cua`](https://github.com/dcc-mcp/dcc-cua) | 限定作用域的桌面与 DCC 界面自动化引擎（精确 PID/HWND 绑定、无障碍树与画面快照、受控输入），用于尚未提供类型化工具的软件界面操作，以及浏览器和非 DCC 桌面应用。 |
-| **DCC Buddy** | [`dcc-buddy`](https://github.com/dcc-mcp/dcc-buddy)（状态伴侣后台）与 [`dcc-mcp-desktop`](https://github.com/dcc-mcp/dcc-mcp-desktop)（桌面客户端） | **`dcc-buddy`** 是独立维护的轻量级通用状态桥接器与 Voxy 视觉伴侣后台服务，统一接收来自 DCC-MCP、DCC-CUA 和各适配器的实时状态与交互事件；**`dcc-mcp-desktop`**（对外显示名为 **DCC Buddy**）是面向美术师和团队的跨平台桌面端，整合网关控制面、托盘快捷面板与伴侣状态视图。 |
+| **DCC Buddy** | [`agent-buddy`](https://github.com/dcc-mcp/agent-buddy)（状态伴侣后台）与 [`dcc-mcp-desktop`](https://github.com/dcc-mcp/dcc-mcp-desktop)（桌面客户端） | **`agent-buddy`** 是独立维护的轻量级通用状态桥接器与 Voxy 视觉伴侣后台服务，统一接收来自 DCC-MCP、DCC-CUA 和各适配器的实时状态与交互事件；**`dcc-mcp-desktop`**（对外显示名为 **DCC Buddy**）是面向美术师和团队的跨平台桌面端，整合网关控制面、托盘快捷面板与伴侣状态视图。 |
 
 ## Agent 入口
 
