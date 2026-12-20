@@ -33,7 +33,7 @@ jobs:
       - name: Setup vx (pinned)
         uses: vx-org/vx@v0.9.40 # v0.9.40
         with:
-          version: \u0024{{ inputs.vx-version || '0.9.40' }}
+          version: ${{ inputs.vx-version || '0.9.40' }}
           cache: false
 
       - name: Verify committed VX lock
