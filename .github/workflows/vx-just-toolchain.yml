@@ -7,14 +7,14 @@ on:
         description: "VX release used by the organization-wide toolchain gate."
         required: false
         type: string
-        default: "0.9.34"
+        default: "0.9.40"
   workflow_dispatch:
     inputs:
       vx-version:
         description: "VX release used by the organization-wide toolchain gate."
         required: false
         type: string
-        default: "0.9.34"
+        default: "0.9.40"
 
 permissions:
   contents: read
@@ -31,9 +31,9 @@ jobs:
           persist-credentials: false
 
       - name: Setup vx (pinned)
-        uses: loonghao/vx@debe4f035713d28366ec0c322e0b87de2a25d2f2 # v0.9.34
+        uses: vx-org/vx@v0.9.40 # v0.9.40
         with:
-          version: ${{ inputs.vx-version || '0.9.34' }}
+          version: \u0024{{ inputs.vx-version || '0.9.40' }}
           cache: false
 
       - name: Verify committed VX lock
