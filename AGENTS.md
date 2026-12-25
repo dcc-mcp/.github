@@ -88,7 +88,7 @@ Follow [docs/ci-resource-policy.md](docs/ci-resource-policy.md) when adding or e
 - Run pure-Python cross-platform ZIP/wheel packaging (`assemble_mod.py`, `assemble_zip.py`) on `ubuntu-latest`, never hosted macOS.
 - Gate ordinary PR macOS jobs behind `ci:macos` and run a single representative Python version (`3.12`) on macOS.
 - Pin native releases to `macos-15`, opt-in pure-Python CI to `macos-26`, and `x86_64-apple-darwin` only to `macos-15-intel` (never `macos-13`/`macos-14`).
-- For Python 3.7 LTS (through `2027-12-31`), use `ghcr.io/vx-org/python-3.7-builder:3.7.9` on Linux and portable `vx-org/python` archives via `vx` on Windows.
+- For Python 3.7 LTS (through `2028-12-31`), use `ghcr.io/vx-org/python-3.7-builder:3.7.9` on Linux and portable `vx-org/python` archives via `vx` on Windows; pin Rust `1.95` + `pyo3 0.28` + `maturin 1.15` for dedicated `cp37` builds while all Python 3.8+ builds use `abi3-py38`.
 - Set PR `concurrency: { cancel-in-progress: true }` and verify non-empty release assets before closing milestones.
 
 ## Validation before opening a PR
