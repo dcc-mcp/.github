@@ -51,6 +51,10 @@ Skills from the official catalog. Existing `dcc-mcp-cli` automation can keep
 using the compatibility alias after switching its installation source to the
 CLI repository.
 
+## CI cost pilot
+
+See the [CI cost pilot](docs/ci-cost-pilot.md) for change-based PR checks, release coverage, and the rollout criteria.
+
 ## Release integrity
 
 A GitHub release and the matching PyPI upload are produced by two separate steps, so a
