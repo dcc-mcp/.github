@@ -30,11 +30,16 @@ This policy defines how `dcc-mcp` repositories allocate GitHub Actions runners a
 - **Opt-in pure-Python CI lanes**: route to **`macos-26`** to spread load across active Apple Silicon pools.
 - **True `x86_64-apple-darwin` targets only**: pin **`macos-15-intel`**.
 
-## 4. Python 3.7 Long-Term Support (through `2027-12-31`)
+## 4. Python 3.7 Long-Term Support (through `2028-12-31`)
 
 - **Linux**: adopt the self-maintained container image `ghcr.io/vx-org/python-3.7-builder:3.7.9` (built from verified `vx-org/python` archives) so Linux Python 3.7 lanes do not depend on `ubuntu-22.04` or `actions/setup-python`.
 - **Windows**: consume SHA-256 verified portable `vx-org/python` archives via `vx` rather than heavy Windows Docker images.
 - **macOS**: retain historical `vx-org/python` archives or `py37-lite` + sidecar only; do not burn routine PR macOS runners on Python 3.7.
+
+### Rust / PyO3 Build Split (`cp37` vs `abi3-py38`)
+
+- **Python 3.7 (`cp37`)**: dedicated native wheel build pinned to **Rust `1.95` + `pyo3 0.28` + `maturin 1.15`** (Linux via `ghcr.io/vx-org/python-3.7-builder:3.7.9`, Windows via portable `vx-org/python` archive). Keep this toolchain pinned through `2028-12-31`.
+- **Python 3.8–3.14**: single **`cp38-abi3`** (`abi3-py38`) wheel per platform. Never build separate per-minor-version native Rust wheels for Python 3.8+.
 
 ## 5. Concurrency and Release Integrity
 
