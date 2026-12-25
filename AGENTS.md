@@ -18,6 +18,7 @@ repository contract that every `dcc-mcp` repository is checked against.
 | `.github/workflows/` | Reusable (`workflow_call`) workflows plus the org-wide nightly sweeps. |
 | `docs/repo-contract.md` | Rules, severities and the ratchet for the `R0xx` contract. |
 | `docs/adapter-contract.md` | The same for the `A0xx` contract, plus where the boundary between the two sits. |
+| `docs/ci-resource-policy.md` | Org-wide CI resource, macOS runner pool, and Python 3.7 LTS planning policy. |
 
 ## Non-negotiables
 
@@ -78,6 +79,17 @@ repository contract that every `dcc-mcp` repository is checked against.
   tag/SHA. Compare like-for-like platform/build artifacts and separately account
   for a shared runtime's first download and incremental adapters. Never claim
   savings from a hypothetical runtime or from deleting required host/Core code.
+
+## CI resource and runner planning
+
+Follow [docs/ci-resource-policy.md](docs/ci-resource-policy.md) when adding or editing workflows:
+
+- Match OS matrices to **real host support**: non-macOS hosts (3ds Max, Katana, MotionBuilder) run `[ubuntu-latest, windows-latest]` only.
+- Run pure-Python cross-platform ZIP/wheel packaging (`assemble_mod.py`, `assemble_zip.py`) on `ubuntu-latest`, never hosted macOS.
+- Gate ordinary PR macOS jobs behind `ci:macos` and run a single representative Python version (`3.12`) on macOS.
+- Pin native releases to `macos-15`, opt-in pure-Python CI to `macos-26`, and `x86_64-apple-darwin` only to `macos-15-intel` (never `macos-13`/`macos-14`).
+- For Python 3.7 LTS (through `2027-12-31`), use `ghcr.io/vx-org/python-3.7-builder:3.7.9` on Linux and portable `vx-org/python` archives via `vx` on Windows.
+- Set PR `concurrency: { cancel-in-progress: true }` and verify non-empty release assets before closing milestones.
 
 ## Validation before opening a PR
 
