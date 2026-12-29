@@ -251,9 +251,10 @@ organizations' callers as part of this inventory change.
 
 ## Where agent skills live (R008 / `agents_ide_dirs`)
 
-`agents_ide_dirs` is not an allowlist. A directory on that list that is present
-in a repository is reported by R008 as a warning: agent directories are meant to
-be generated at setup time and kept out of version control.
+`agents_ide_dirs` is not an allowlist. R008 reports a listed directory as a
+warning when its path is not a symlink. Symlinks to directories are not
+reported. Agent directories are meant to be generated at setup time and kept out
+of version control.
 
 That makes a committed `skills/` tree under one of those directories a contract
 finding rather than a supported pattern. The reason is **scope-dependent**, and
