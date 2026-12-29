@@ -701,6 +701,55 @@ class TestR008AgentsDerived(ContractTestCase):
         self.assertTrue(r008)
         self.assertIn(".claude", r008[0]["path"])
 
+    def test_listed_ide_directories_warn_when_real_directories(self) -> None:
+        entries = (
+            ".agent_context",
+            ".aider",
+            ".codex",
+            ".continue",
+            ".gemini",
+            ".kimi",
+            ".monica",
+            ".multica",
+        )
+        for name in entries:
+            with self.subTest(entry=name):
+                repo = FixtureRepo()
+                try:
+                    repo.clean()
+                    repo.mkdir(name)
+                    _, findings = run_cli(repo.root, "--profile", "strict")
+                    r008 = [item for item in findings if item["rule_id"] == "R008"]
+                    self.assertEqual([item["path"] for item in r008], [name])
+                    self.assertEqual(self.severities(findings, "R008"), {"warning"})
+                finally:
+                    repo.cleanup()
+
+    def test_listed_ide_directory_symlinks_are_not_reported(self) -> None:
+        entries = (
+            ".agent_context",
+            ".aider",
+            ".codex",
+            ".continue",
+            ".gemini",
+            ".kimi",
+            ".monica",
+            ".multica",
+        )
+        for name in entries:
+            with self.subTest(entry=name):
+                repo = FixtureRepo()
+                try:
+                    repo.clean()
+                    target = repo.root / "shared_target"
+                    target.mkdir()
+                    if not repo.symlink(name, str(target)):
+                        self.skipTest("symlinks are not permitted on this platform")
+                    _, findings = run_cli(repo.root, "--profile", "strict")
+                    self.assertNotIn("R008", self.ids(findings))
+                finally:
+                    repo.cleanup()
+
 
 class TestR009LatestPins(ContractTestCase):
     def test_latest_on_a_build_toolchain_warns(self) -> None:
