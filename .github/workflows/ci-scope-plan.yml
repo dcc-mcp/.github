@@ -1,0 +1,66 @@
+name: CI scope planner
+
+on:
+  workflow_call:
+    inputs:
+      policy-ref:
+        description: "Reviewed ref holding the planner and policy; pin to the same approved revision as this workflow."
+        required: true
+        type: string
+      profile:
+        required: true
+        type: string
+      force-full:
+        required: false
+        type: boolean
+        default: false
+    outputs:
+      plan:
+        value: ${{ jobs.plan.outputs.plan }}
+      scope:
+        value: ${{ jobs.plan.outputs.scope }}
+      native-targets:
+        value: ${{ jobs.plan.outputs.native-targets }}
+      packages:
+        value: ${{ jobs.plan.outputs.packages }}
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      plan: ${{ steps.plan.outputs.plan }}
+      scope: ${{ steps.plan.outputs.scope }}
+      native-targets: ${{ steps.plan.outputs.native-targets }}
+      packages: ${{ steps.plan.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: repository
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: dcc-mcp/.github
+          ref: ${{ inputs.policy-ref }}
+          path: contract-tooling
+          sparse-checkout: |
+            contract
+            scripts
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - id: plan
+        shell: bash
+        env:
+          PROFILE: ${{ inputs.profile }}
+          FORCE_FULL: ${{ inputs.force-full }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$FORCE_FULL" == true ]]; then args+=(--force-full); fi
+          python contract-tooling/scripts/plan_ci_scope.py --root repository --profile "$PROFILE" "${args[@]}"

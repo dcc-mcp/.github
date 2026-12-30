@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "docs_only_paths": ["README.md", "docs/*.md"],
+  "full_paths": [".github/*", "AGENTS.md", "Cargo.toml", "*/Cargo.toml", "Cargo.lock", "*/Cargo.lock", "build.rs", "*/build.rs", "package.json", "*/package.json", "package-lock.json", "*/package-lock.json", "pyproject.toml", "*/pyproject.toml", "vx.toml", "vx.lock", "justfile", "*/justfile", "contract/*", "docs/.vitepress/*", "docs/package*.json", "docs/*/SKILL.md", "docs/SKILL.md"],
+  "release_branch_prefix": "release-please--",
+  "force_full_labels": ["ci:macos", "ci:full"],
+  "rust_source_dirs": ["src", "tests", "benches", "examples"],
+  "profiles": {
+    "cross-platform-native": ["linux", "windows", "macos"],
+    "windows-host": ["linux", "windows"]
+  }
+}
