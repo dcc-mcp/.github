@@ -56,6 +56,18 @@ DCC-MCP is not here to replace MCP. It is a `1 + 1 > 2` **agent harness** design
 - **Extensible Skill Marketplace**: Discover, share, and deploy reusable production Skills across modeling, lookdev, rigging, asset pipelines, and game delivery.
 - **Skill-First for Artists & TAs (`Standardize → Pipeline → Toolify`)**: Most artists and Technical Artists don't need to build MCP servers from scratch — just author **Skills** for your domain workflow. By standardizing conventions first, structuring the pipeline second, and packaging it into typed tools last, studio know-how becomes truly reliable for AI agents to call.
 
+## Help shape our roadmap
+
+Star the projects you find most useful. Your stars help us decide where to
+invest more development time and resources.
+
+Open an issue in the relevant repository to report bugs, suggest features, or
+share the needs of your real production workflows. Your feedback helps us
+improve the MCP integrations.
+
+If we don't yet support an application you rely on, tell us what you need by
+[opening a request](https://github.com/dcc-mcp/dcc-mcp-core/issues).
+
 ## Ecosystem building blocks: DCC-MCP, DCC-CUA, and DCC Buddy
 
 The `dcc-mcp` organization maintains three complementary layers that work together

@@ -56,6 +56,20 @@ DCC-MCP ersetzt MCP nicht, sondern liefert einen pragmatischen `1 + 1 > 2` **Age
 - **Erweiterbarer Skill-Marketplace**: Wiederverwendbare Skills für Modeling, Lookdev, Rigging, Asset-Pipelines und Game-Delivery.
 - **Skill-First für Artists & TAs (`Standardisieren → Pipelinen → Toolifizieren`)**: Die meisten Artists und Technical Artists müssen keine Infrastruktur neu bauen – sie schreiben einfach **Skills** für ihre eigene Fachlogik. Erst wenn Abläufe **zuerst standardisiert, dann in Pipelines gegossen und schließlich als Tools verpackt** werden, können KI-Agenten Studio-Know-how zuverlässig nutzen.
 
+## Gestalte unsere Roadmap mit
+
+Gib den Projekten, die dir am meisten helfen, einen Star. Deine Stars helfen
+uns zu entscheiden, in welche Projekte wir mehr Entwicklungszeit und Ressourcen
+investieren.
+
+Melde Fehler, schlage Funktionen vor oder beschreibe Anforderungen aus deinem
+Produktionsalltag in einem Issue des jeweiligen Repositorys. Dein Feedback hilft
+uns, die MCP-Integrationen weiterzuentwickeln.
+
+Fehlt eine Anwendung, die du benötigst? Dann
+[eröffne gerne ein Issue](https://github.com/dcc-mcp/dcc-mcp-core/issues) und
+beschreibe deinen Anwendungsfall.
+
 ## Agent-Einstiegspunkte
 
 A Skill is a task guide for agents. Start with `dcc-mcp` to operate an integrated
