@@ -56,6 +56,19 @@ O DCC-MCP não substitui o MCP; é um **agent harness `1 + 1 > 2`** voltado para
 - **Marketplace de Skills extensível**: Skills reutilizáveis para modelagem, lookdev, rigging, pipelines de assets e entrega de jogos.
 - **Skill-First para Artistas e TAs (`Padronizar → Estruturar em Pipeline → Transformar em Ferramenta`)**: a maioria dos artistas e TAs precisa apenas escrever **Skills** para sua própria especialidade, sem lidar com infraestrutura complexa. Ao **padronizar primeiro, organizar o pipeline em seguida e transformar em ferramenta por último**, o conhecimento do estúdio torna-se confiável para uso por agentes de IA.
 
+## Ajude a definir nosso roteiro de desenvolvimento
+
+Dê uma estrela aos projetos que são mais úteis para você. Suas estrelas nos
+ajudam a decidir em quais projetos investir mais tempo e recursos de desenvolvimento.
+
+Abra uma issue no repositório correspondente para relatar bugs, sugerir
+funcionalidades ou compartilhar necessidades dos seus fluxos reais de produção.
+Seu feedback nos ajuda a melhorar as integrações MCP.
+
+Se ainda não oferecemos suporte a um aplicativo de que você precisa,
+[abra uma solicitação](https://github.com/dcc-mcp/dcc-mcp-core/issues) e
+conte-nos como você o utiliza.
+
 ## Pontos de entrada para Agent
 
 A Skill is a task guide for agents. Start with `dcc-mcp` to operate an integrated
