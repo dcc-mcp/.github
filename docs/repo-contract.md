@@ -31,6 +31,7 @@ in [adapter-contract.md](adapter-contract.md).
 | R010 | `llms-txt-fresh` — `llms.txt` exists when a generator exists | — | warning | PIP-3738 |
 | R011 | `no-tracked-agent-dirs` — nothing is tracked under an `agents_ide_dir` | — | error | org-agent-dirs-policy |
 | R012 | `release-identity-anchored-on-tag` — release identity resolves the tag, never `github.sha` | — | warning | PIP-4497 |
+| R013 | `ci-scope-caller-pinned` — explicit CI scope callers match reviewed refs, profile and force-full | — | warning | [CI scope policy](ci-resource-policy.md) |
 
 R006 reports two classes of finding at different severities: a stray generated
 report or a loose `*.py` at the root is an **error** (they are never legitimate),

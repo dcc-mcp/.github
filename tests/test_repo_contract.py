@@ -888,6 +888,104 @@ jobs:
 """
 
 
+class TestR013ScopeCaller(ContractTestCase):
+    """R013 only checks explicit literal scope callers, not arbitrary workflows."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.repo.clean()
+        from plan_ci_scope import load_policy, caller_snippet
+
+        self.policy = load_policy()
+        self.snippet = caller_snippet
+        self.sha = "a" * 40
+        self.workflow = self.policy["caller"]["workflow"]
+
+    def write(self, body: str) -> None:
+        self.repo.write(".github/workflows/ci.yml", "name: CI\njobs:\n" + body)
+
+    def check(self, *args: str):
+        code, findings = run_cli(self.repo.root, "--profile", "strict", *args)
+        return code, [entry for entry in findings if entry["rule_id"] == "R013"]
+
+    def test_generated_cross_platform_and_windows_host_caller(self) -> None:
+        for profile in self.policy["profiles"]:
+            for force in (False, True):
+                with self.subTest(profile=profile, force=force):
+                    caller = self.snippet(self.policy, self.sha, profile, force)
+                    self.assertIn(f"uses: {self.workflow}@{self.sha}", caller)
+                    self.assertIn(f"policy-ref: {self.sha}", caller)
+                    self.write(caller)
+                    self.assertEqual(self.check("--error-rule", "R013"), (0, []))
+
+    def test_wrong_ref_profile_and_full_scope_are_drift(self) -> None:
+        caller = self.snippet(self.policy, self.sha, "cross-platform-native")
+        for bad, reason in (
+            (caller.replace(f"@{self.sha}", "@main"), "full reviewed"),
+            (caller.replace(f"policy-ref: {self.sha}", "policy-ref: " + "b" * 40), "match"),
+            (caller.replace("cross-platform-native", "unsupported"), "profile"),
+            (caller.replace(self.policy["caller"]["force_full_values"]["non_pr"], "false"), "force-full"),
+            (caller.replace(f"      policy-ref: {self.sha}\n", ""), "policy-ref"),
+            (caller.replace("      force-full:", "      ignored:"), "force-full"),
+        ):
+            with self.subTest(reason=reason):
+                self.write(bad)
+                code, findings = self.check()
+                self.assertEqual(code, 0)
+                self.assertEqual(len(findings), 1)
+                self.assertEqual(findings[0]["severity"], "warning")
+                self.assertIn(reason, findings[0]["message"])
+                code, findings = self.check("--error-rule", "R013")
+                self.assertEqual(code, 1)
+                self.assertEqual(findings[0]["severity"], "error")
+
+    def test_no_opt_in_even_with_comments_and_shell_examples(self) -> None:
+        self.write(
+            f"  test:\n    # uses: {self.workflow}@main\n"
+            "    runs-on: ubuntu-latest\n    steps:\n"
+            "      - run: |\n"
+            f"          uses: {self.workflow}@main\n"
+            "          with:\n            policy-ref: main\n"
+        )
+        self.assertEqual(self.check("--error-rule", "R013"), (0, []))
+
+    def test_multiline_and_ambiguous_caller_is_not_accepted(self) -> None:
+        caller = self.snippet(self.policy, self.sha, "windows-host")
+        for bad in (
+            caller.replace(f"uses: {self.workflow}@", f"uses: >-\n      {self.workflow}@"),
+            caller.replace("    with:", "    with: {}"),
+            caller.replace("  scope:", "  scope: &alias"),
+            caller.replace(f"policy-ref: {self.sha}", f"policy-ref: >-\n        {self.sha}"),
+            caller.replace("      profile: windows-host", "      profile: windows-host\n      profile: cross-platform-native"),
+            caller.replace("      force-full: " + self.policy["caller"]["force_full_values"]["non_pr"], "      force-full: 'true'"),
+        ):
+            with self.subTest(bad=bad):
+                self.write(bad)
+                code, findings = self.check("--error-rule", "R013")
+                self.assertEqual(code, 1)
+                self.assertEqual(len(findings), 1)
+
+    def test_other_job_cannot_supply_missing_inputs(self) -> None:
+        self.write(
+            f"  scope:\n    uses: {self.workflow}@{self.sha}\n"
+            "  elsewhere:\n    uses: example/example/.github/workflows/ci.yml@v1\n"
+            f"    with:\n      policy-ref: {self.sha}\n"
+            "      profile: windows-host\n      force-full: true\n"
+        )
+        code, findings = self.check("--error-rule", "R013")
+        self.assertEqual(code, 1)
+        self.assertEqual(len(findings), 1)
+        self.assertIn("job scope:", findings[0]["message"])
+
+    def test_quoted_literals_and_indentation(self) -> None:
+        caller = self.snippet(self.policy, self.sha, "windows-host")
+        caller = caller.replace(f"{self.workflow}@{self.sha}", f'"{self.workflow}@{self.sha}"')
+        caller = caller.replace(f"policy-ref: {self.sha}", f"policy-ref: '{self.sha}' # reviewed")
+        caller = "\n".join("  " + line for line in caller.splitlines()) + "\n"
+        self.write(caller)
+        self.assertEqual(self.check("--error-rule", "R013"), (0, []))
+
+
 class TestR012ReleaseIdentity(ContractTestCase):
     """R012 — release identity resolves the tag, never github.sha."""
 

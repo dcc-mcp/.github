@@ -8,5 +8,13 @@
   "profiles": {
     "cross-platform-native": ["linux", "windows", "macos"],
     "windows-host": ["linux", "windows"]
+  },
+  "caller": {
+    "workflow": "dcc-mcp/.github/.github/workflows/ci-scope-plan.yml",
+    "pin_pattern": "[0-9a-f]{40}",
+    "force_full_values": {
+      "non_pr": "${{ github.event_name != 'pull_request' }}",
+      "always": "true"
+    }
   }
 }

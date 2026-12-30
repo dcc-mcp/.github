@@ -26,6 +26,7 @@ Rules (repo_contract.json)
     R011 no-tracked-agent-dirs   nothing is tracked under an agents_ide_dir
     R012 release-identity-anchored-on-tag
                                 release identity resolves the tag, never github.sha
+    R013 ci-scope-caller-pinned  literal reviewed workflow and policy pin agree
 
 Rules (adapter_contract.json)
 -----------------------------
@@ -1565,6 +1566,101 @@ def check_release_identity_anchored_on_tag(
     return findings
 
 
+def _scope_mapping_entries(rows):
+    """Yield direct entries of a conventional YAML block mapping, not a YAML AST.
+
+    Only this limited shape is used by the generated scope caller. Indentation
+    separates job keys, their properties, and with-inputs, so shell/script text,
+    comments and other jobs cannot supply a caller's inputs.
+    """
+    if not rows:
+        return
+    indent = min(row[1] for row in rows)
+    starts = [index for index, row in enumerate(rows) if row[1] == indent]
+    for start, end in zip(starts, starts[1:] + [len(rows)]):
+        number, _, text = rows[start]
+        key, separator, value = text.partition(":")
+        if separator:
+            yield number, key.strip().strip("\"'"), value.strip(), rows[start + 1 : end]
+
+
+def _scope_literal(value):
+    """Accept a plain or simply quoted scalar; complex YAML is not inferred."""
+    if value[:1] in ("'", '"') and value[-1:] == value[:1]:
+        return value[1:-1]
+    return value
+
+
+def check_ci_scope_caller_pinned(root: Path, contract: Contract, ctx: dict) -> list[Finding]:
+    """R013 — advise opt-in callers to use one verifiable reviewed pin."""
+    from plan_ci_scope import load_policy
+
+    rule = contract.rules["R013"]
+    policy = load_policy()
+    caller = policy["caller"]
+    workflow = caller["workflow"]
+    findings = []
+    directory = root / ".github" / "workflows"
+    for path in sorted(directory.glob("*")):
+        if path.suffix not in (".yml", ".yaml") or not path.is_file():
+            continue
+        text = _read_text(path)
+        if not text or workflow not in text:
+            continue
+        rows = [
+            (number, len(line) - len(line.lstrip()), live)
+            for number, line in enumerate(text.splitlines(), 1)
+            if (live := _strip_comment(line))
+        ]
+        for _, top_key, top_value, jobs in _scope_mapping_entries(rows):
+            if top_key != "jobs":
+                continue
+            for _, job, job_value, job_rows in _scope_mapping_entries(jobs):
+                properties = list(_scope_mapping_entries(job_rows))
+                uses = [entry for entry in properties if entry[1] == "uses"]
+                references = [
+                    entry for entry in uses
+                    if workflow in entry[2] or any(workflow in row[2] for row in entry[3])
+                ]
+                if not references:
+                    continue
+                number, _, raw_ref, continuation = references[0]
+                ref = _scope_literal(raw_ref)
+                with_entries = [entry for entry in properties if entry[1] == "with"]
+                problems = []
+                if top_value or job_value:
+                    problems.append("jobs and caller must use literal block mappings")
+                if len(uses) != 1 or continuation or not ref.startswith(workflow + "@"):
+                    problems.append("uses must be a direct literal workflow reference")
+                revision = ref.removeprefix(workflow + "@")
+                if not re.fullmatch(caller["pin_pattern"], revision):
+                    problems.append("uses must pin a full reviewed lowercase Git SHA")
+                if len(with_entries) != 1 or with_entries[0][2]:
+                    problems.append("with must be a single block mapping")
+                else:
+                    inputs = {}
+                    for _, name, value, nested in _scope_mapping_entries(with_entries[0][3]):
+                        if name in inputs or nested or not value:
+                            problems.append(f"with.{name} must be one literal scalar")
+                        inputs[name] = _scope_literal(value)
+                        if name == "force-full" and inputs[name] == "true" and value != "true":
+                            problems.append("literal force-full true must be a YAML boolean")
+                    if inputs.get("policy-ref") != revision:
+                        problems.append("policy-ref must match the workflow SHA exactly")
+                    if inputs.get("profile") not in policy["profiles"]:
+                        problems.append("profile must be one of " + ", ".join(sorted(policy["profiles"])))
+                    if inputs.get("force-full") not in caller["force_full_values"].values():
+                        problems.append("force-full must preserve full non-PR validation (or always be true)")
+                if problems:
+                    findings.append(Finding(
+                        rule["id"], rule["name"], rule["severity"],
+                        f"{_rel(root, path)}:{number}",
+                        f"job {job}: " + "; ".join(problems)
+                        + "; generate a literal caller with plan_ci_scope.py --emit-caller REVIEWED_SHA --profile PROFILE",
+                    ))
+    return findings
+
+
 def check_no_deprecated_install_sop_alias(
     root: Path, contract: Contract, ctx: dict
 ) -> list[Finding]:
@@ -2074,6 +2170,7 @@ RULES: dict[str, Callable[[Path, Contract, dict], list[Finding]]] = {
     "R010": check_llms_txt_fresh,
     "R011": check_no_tracked_agent_dirs,
     "R012": check_release_identity_anchored_on_tag,
+    "R013": check_ci_scope_caller_pinned,
     "A001": check_no_deprecated_install_sop_alias,
     "A002": check_no_hand_rolled_report_schema_version,
     "A003": check_core_floor_declared,
