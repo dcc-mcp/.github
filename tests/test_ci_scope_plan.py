@@ -42,6 +42,22 @@ version = "0.1.0"
     def plan(self, paths, profile="cross-platform-native", force=False):
         return planner.plan(self.root, paths, profile, POLICY, force)
 
+    def test_caller_generator_never_guesses_a_pin(self):
+        revision = "a" * 40
+        for profile in POLICY["profiles"]:
+            for force in (False, True):
+                with self.subTest(profile=profile, force=force):
+                    caller = planner.caller_snippet(POLICY, revision, profile, force)
+                    expected = (
+                        f"  scope:\n    uses: {POLICY['caller']['workflow']}@{revision}\n"
+                        f"    with:\n      policy-ref: {revision}\n      profile: {profile}\n"
+                        f"      force-full: {POLICY['caller']['force_full_values']['always' if force else 'non_pr']}\n"
+                    )
+                    self.assertEqual(caller, expected)
+        for pin, profile in (("main", "windows-host"), ("a" * 39, "windows-host"), (revision, "unknown")):
+            with self.subTest(pin=pin, profile=profile), self.assertRaises(ValueError):
+                planner.caller_snippet(POLICY, pin, profile)
+
     def test_positive_docs_only(self):
         got = self.plan(["README.md", "docs/guide/intro.md"])
         self.assertEqual(got, {"scope": "docs", "docs": True, "native_targets": [], "packages": []})

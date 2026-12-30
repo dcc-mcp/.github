@@ -116,6 +116,15 @@
       "profiles": ["strict"],
       "source": "PIP-4497",
       "summary": "A release/publish workflow must not assert that the commit being published is the commit that started the run. release-please can merge the release PR inside the run's own window, so the tag legitimately lands on a later commit than github.sha; comparing a release-identity variable (RELEASE_SHA, EXPECTED_SHA, TAG_SHA, targetCommitish, ...) against github.sha then fails the run, and because the next push gets created=false the publish job is skipped and can never self-heal. Anchor the identity on the commit the tag resolves to instead. Two shapes are reported: a shell comparison (test/[ ]/[[ ]]) that joins a run-head token with a release-identity token, and a YAML binding of a release-identity variable to `${{ github.sha }}` that is later consumed by such a comparison. Comments are stripped before matching, and a run-head sha that is only recorded as provenance (--head-sha, checkout ref, git show) or compared against a non-identity name is not reported."
+    },
+    {
+      "id": "R013",
+      "name": "ci-scope-caller-pinned",
+      "title": "Opt-in CI scope callers match their reviewed planner and policy refs",
+      "severity": "warn",
+      "profiles": ["strict"],
+      "source": "https://github.com/dcc-mcp/dcc-mcp-core/issues/3196",
+      "summary": "Check direct opt-in reusable CI scope jobs against the literal pin, matching policy-ref, supported profile and safe force-full value in ci_plan_policy.json. Repositories without a caller are unchanged. The rule is advisory by default and can be promoted explicitly; use the generated block mapping for verifiable adoption."
     }
   ],
   "release_workflow_globs": [

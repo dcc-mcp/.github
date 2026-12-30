@@ -118,16 +118,46 @@ def plan(root, paths, profile, policy, force=False):
     return full
 
 
+def caller_snippet(policy, revision, profile, force=False):
+    """Generate one reviewed, literal job; never select or advance a pin."""
+    caller = policy["caller"]
+    if not re.fullmatch(caller["pin_pattern"], revision):
+        raise ValueError("caller revision must be a full lowercase Git SHA")
+    if profile not in policy["profiles"]:
+        raise ValueError("unknown CI profile")
+    force_value = caller["force_full_values"]["always" if force else "non_pr"]
+    return (
+        "  scope:\n"
+        f"    uses: {caller['workflow']}@{revision}\n"
+        "    with:\n"
+        f"      policy-ref: {revision}\n"
+        f"      profile: {profile}\n"
+        f"      force-full: {force_value}\n"
+    )
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--root", type=Path)
+    parser.add_argument(
+        "--emit-caller", metavar="REVIEWED_SHA",
+        help="print a pinned job; do not modify any workflow",
+    )
     parser.add_argument("--profile", required=True)
     parser.add_argument("--force-full", action="store_true")
     args = parser.parse_args()
-    root = args.root.resolve()
     policy = load_policy()
     if args.profile not in policy["profiles"]:
-        raise ValueError("unknown CI profile")
+        parser.error("unknown CI profile")
+    if args.emit_caller is not None:
+        try:
+            print(caller_snippet(policy, args.emit_caller, args.profile, args.force_full), end="")
+        except ValueError as exc:
+            parser.error(str(exc))
+        return
+    if args.root is None:
+        parser.error("--root is required when planning CI")
+    root = args.root.resolve()
     try:
         event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
         paths = paths_for_event(root, os.environ["GITHUB_EVENT_NAME"], event, os.environ["GITHUB_SHA"], policy)
